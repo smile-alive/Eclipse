@@ -1,6 +1,8 @@
 /// 列表里选中了哪些项目，规则和访达一致。
 public struct Selection<ID: Hashable & Sendable>: Equatable, Sendable {
     public var ids: Set<ID> = []
+    /// 最近一次单击之前的选中项。
+    private var idsBeforeClick: Set<ID> = []
 
     public init() {}
 
@@ -8,7 +10,13 @@ public struct Selection<ID: Hashable & Sendable>: Equatable, Sendable {
     public func contains(_ id: ID) -> Bool { ids.contains(id) }
 
     public mutating func click(_ id: ID, isAdding: Bool) {
+        idsBeforeClick = ids
         if isAdding { ids.formSymmetricDifference([id]) } else { ids = [id] }
+    }
+
+    /// 双击的第一下已经把多选清成了一个。双击的是原来选中的某一项时，恢复原来的多选。
+    public mutating func doubleClick(_ id: ID) {
+        if idsBeforeClick.contains(id) { ids = idsBeforeClick }
     }
 
     /// 按列表的顺序移动，选中多个时从靠近移动方向的那个算起。还没有选中时，向后选第一个，向前选最后一个。

@@ -45,6 +45,8 @@ struct ItemGrid: View {
                         removalQuitsApp: library.isAnyRunning(targets(of: item))
                     ) { isAdding in
                         library.selection.click(item.id, isAdding: isAdding)
+                    } doubleClick: {
+                        library.selection.doubleClick(item.id)
                     } open: {
                         Task { await library.open(targets(of: item)) }
                     } remove: {

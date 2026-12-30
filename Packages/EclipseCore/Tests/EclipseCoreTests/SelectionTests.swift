@@ -23,6 +23,25 @@ struct SelectionTests {
         #expect(selection.ids == [2])
     }
 
+    /// 双击的第一下是一次普通单击，第二下是 `doubleClick`。
+    @Test func doubleClickKeepsTheSelectionItStartedIn() {
+        var inside = selection([1, 2, 3])
+        inside.click(2, isAdding: false)
+        inside.doubleClick(2)
+        #expect(inside.ids == [1, 2, 3])
+
+        var outside = selection([1, 2, 3])
+        outside.click(4, isAdding: false)
+        outside.doubleClick(4)
+        #expect(outside.ids == [4])
+
+        var narrowed = selection([1, 2, 3])
+        narrowed.click(2, isAdding: false)
+        narrowed.click(2, isAdding: false)
+        narrowed.doubleClick(2)
+        #expect(narrowed.ids == [2])
+    }
+
     /// 0...6 每行三个，`offset` 是方向键移动的格数。
     @Test(
         arguments: [

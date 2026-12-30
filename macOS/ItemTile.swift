@@ -11,6 +11,8 @@ struct ItemTile: View {
     let removalQuitsApp: Bool
     /// 参数表示按住了 Cmd：加选或取消这一个，不影响其他选中项。
     let select: (Bool) -> Void
+    /// 双击打开之前调用，找回被第一下单击清掉的多选。
+    let doubleClick: () -> Void
     let open: () -> Void
     let remove: () -> Void
 
@@ -19,6 +21,8 @@ struct ItemTile: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.appearsActive) private var isWindowActive
+    /// 已经处理过的那次按下的编号，配对的松手事件编号相同。
+    @State private var handledPress: Int?
 
     var body: some View {
         Button(action: click) {
@@ -51,7 +55,7 @@ struct ItemTile: View {
             }
             .frame(height: Self.height(size), alignment: .top)
         }
-        .buttonStyle(TileButtonStyle(size: size, isSelected: isSelected))
+        .buttonStyle(TileButtonStyle(size: size, isSelected: isSelected, press: press))
         // 键盘焦点归整个网格，由方向键移动选中项。
         .focusable(false)
         .contextMenu {
@@ -74,14 +78,25 @@ struct ItemTile: View {
 
     private var status: Text { isPending ? Text("Busy") : isRunning ? Text("Running") : Text(verbatim: "") }
 
-    /// 和访达一样，单击选中，按住 Cmd 单击多选，双击打开。
+    /// 和访达一样，按下就选中，不等松手。
+    private func press() {
+        // 按住时移出图标再移回来，也会再次触发，只认按下的那一次。
+        guard let event = NSApp.currentEvent, event.type == .leftMouseDown else { return }
+        select(for: event)
+    }
+
     private func click() {
-        let event = NSApp.currentEvent
-        let isAdding = event?.modifierFlags.contains(.command) == true
-        if event?.type == .leftMouseUp, isAdding || event?.clickCount == 1 {
-            select(isAdding)
-        } else {
-            open()
-        }
+        guard let event = NSApp.currentEvent, event.type == .leftMouseUp else { return open() }
+        // 点得极快时收不到按下的通知，松手时补上。
+        if event.eventNumber != handledPress { select(for: event) }
+        guard event.clickCount >= 2, !event.modifierFlags.contains(.command) else { return }
+        doubleClick()
+        open()
+    }
+
+    private func select(for event: NSEvent) {
+        handledPress = event.eventNumber
+        let isAdding = event.modifierFlags.contains(.command)
+        if isAdding || event.clickCount < 2 { select(isAdding) }
     }
 }
