@@ -34,7 +34,7 @@ struct ItemTile: View {
                     }
                     .padding(TileButtonStyle.margin)
                 Text(name)
-                    .font(.callout.weight(.medium))
+                    .font(.callout)
                     .lineLimit(2)
                     .truncationMode(.middle)
                     .multilineTextAlignment(.center)
