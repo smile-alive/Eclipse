@@ -1,3 +1,0 @@
-[tools]
-# `make dmg` 用 uvx 运行 dmgbuild。
-uv = "0.12.15"

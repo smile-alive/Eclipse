@@ -235,7 +235,7 @@ public struct Vault: Sendable {
         guard let contents = try? FileManager.default.contentsOfDirectory(atPath: folder.fileSystemPath),
             Set(contents).isSubset(of: disposable)
         else { return }
-        contents.forEach { unlink(folder.appending(path: $0).fileSystemPath) }
+        for name in contents { unlink(folder.appending(path: name).fileSystemPath) }
         rmdir(folder.fileSystemPath)
     }
 }
