@@ -6,6 +6,7 @@
     <img src="https://img.shields.io/badge/macOS-27%2B-0A84FF?style=flat-square&amp;logo=apple&amp;logoColor=white" alt="macOS 27 或更高">
     <img src="https://img.shields.io/badge/%E8%8A%AF%E7%89%87-Apple%20Silicon-0A84FF?style=flat-square" alt="需要 Apple Silicon 芯片">
     <img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="使用 Swift 6">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-34C759?style=flat-square" alt="MIT 许可证"></a>
   </p>
   <p><a href="README.md">English</a> | 简体中文</p>
   <img src="docs/images/window-zh-Hans.png" width="720" alt="Eclipse 窗口，里面有四个 App、一个文件夹和四个文件。Slack 和两张照片被选中，Telegram 下方的绿点表示正在运行">
@@ -132,6 +133,10 @@ sudo killall mds; sleep 5; sudo mdutil -i on /System/Volumes/Data
 2. 从菜单栏图标退出 Eclipse。
 3. 把 Eclipse.app 移到废纸篓。
 
-## 参与开发
+## 参与贡献
 
-从 [AGENTS.md](AGENTS.md) 看起，里面写了隐藏的原理、代码在哪里，以及改完怎么测试。
+欢迎报告问题、修 bug 和补充翻译。[AGENTS.md](AGENTS.md) 写了隐藏的原理、代码在哪里，以及改完怎么测试，提交改动的要求见英文版 [CONTRIBUTING.md](CONTRIBUTING.md)。如果发现安全问题，或者 Eclipse 弄丢了东西，请按 [SECURITY.md](SECURITY.md) 报告。
+
+## 许可证
+
+Eclipse 采用 [MIT 许可证](LICENSE)。`.agents/skills` 里的 SwiftUI Pro skill 由 Paul Hudson 编写，使用[它自己的 MIT 许可证](https://github.com/twostraws/SwiftUI-Agent-Skill)。

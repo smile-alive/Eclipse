@@ -6,6 +6,7 @@
     <img src="https://img.shields.io/badge/macOS-27%2B-0A84FF?style=flat-square&amp;logo=apple&amp;logoColor=white" alt="macOS 27 or later">
     <img src="https://img.shields.io/badge/chip-Apple%20Silicon-0A84FF?style=flat-square" alt="Requires Apple Silicon">
     <img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Written in Swift 6">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-34C759?style=flat-square" alt="MIT license"></a>
   </p>
   <p>English | <a href="README.zh-CN.md">简体中文</a></p>
   <img src="docs/images/window-en.png" width="720" alt="The Eclipse window with four apps, a folder and four files. Slack and two photos are selected, and a green dot shows that Telegram is running">
@@ -132,6 +133,10 @@ Take everything out first. Items you leave in Eclipse stay hidden after you dele
 2. Quit Eclipse from its menu bar icon.
 3. Move Eclipse.app to the Trash.
 
-## Working on the code
+## Contributing
 
-Start with [AGENTS.md](AGENTS.md). It is in Chinese, and it explains how hiding works, where the code is and how to test a change.
+Bug reports, fixes and translations are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to set up the project and what to check before you send a change. To report a security problem or lost data, see [SECURITY.md](SECURITY.md).
+
+## License
+
+Eclipse is released under the [MIT License](LICENSE). The SwiftUI Pro skill in `.agents/skills` is by Paul Hudson and has [its own MIT License](https://github.com/twostraws/SwiftUI-Agent-Skill).
