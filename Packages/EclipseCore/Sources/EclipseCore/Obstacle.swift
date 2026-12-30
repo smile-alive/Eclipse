@@ -16,6 +16,8 @@ public enum Obstacle: Sendable {
     case inCloud
     /// 跨卷移动只能先复制再删除，不能保证数据安全。
     case onAnotherVolume
+    /// 访达「显示简介」里的「已锁定」。
+    case locked
 
     /// `library` 是仓库所在的资源库文件夹。
     static func find(for item: VisibleItem, launchdStrings: [String], library: URL) throws -> Obstacle? {
@@ -32,7 +34,14 @@ public enum Obstacle: Sendable {
         let attributes = try files.attributesOfItem(atPath: item.url.fileSystemPath)
         guard (attributes[.ownerAccountID] as? NSNumber)?.uint32Value == getuid() else { return .needsAdministrator }
         let volume = try files.attributesOfItem(atPath: library.fileSystemPath)[.systemNumber] as? NSNumber
-        return attributes[.systemNumber] as? NSNumber == volume ? nil : .onAnotherVolume
+        guard attributes[.systemNumber] as? NSNumber == volume else { return .onAnotherVolume }
+        return isLocked(item.url.fileSystemPath) ? .locked : nil
+    }
+
+    /// 带用户或系统的锁定标记，系统不允许移动。链接看它自身。
+    static func isLocked(_ path: String) -> Bool {
+        var info = stat()
+        return lstat(path, &info) == 0 && info.st_flags & UInt32(UF_IMMUTABLE | SF_IMMUTABLE) != 0
     }
 
     /// 文件夹里直接放着 App。只看第一层，避免扫描很大的文件夹。

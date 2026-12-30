@@ -292,6 +292,16 @@
         }
       }
     },
+    "It’s locked. Unlock it, then try again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它已锁定，请先解锁，再试一次。"
+          }
+        }
+      }
+    },
     "It’s on a different disk." : {
       "localizations" : {
         "zh-Hans" : {
@@ -424,22 +434,22 @@
         }
       }
     },
-    "The item couldn’t be moved: %@" : {
+    "The item couldn’t be moved. Try again. (%@)" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "移动失败：%@"
+            "value" : "没能移动，请稍后再试。（%@）"
           }
         }
       }
     },
-    "The item was moved, but its Dock icon or registration wasn’t updated: %@" : {
+    "The item was moved, but its Dock icon or registration wasn’t updated." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "项目已经移好，但程序坞图标或系统登记没有更新：%@"
+            "value" : "项目已经移好，但程序坞图标或系统登记没有更新。"
           }
         }
       }

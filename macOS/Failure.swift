@@ -9,10 +9,8 @@ struct Failure {
 
 extension Failure {
     init(_ title: String, _ error: any Error) {
-        // 本体已经移好，不能再说「无法添加」或「无法移出」。
-        let isMoved = if case .desktopNotUpdated = error as? VaultError { true } else { false }
         self.init(
-            title: isMoved ? String(localized: "Can’t Update the Dock") : title, reason: Self.reason(for: error),
+            title: Self.isMoved(error) ? Self.dockTitle : title, reason: Self.reason(for: error),
             permission: Self.permission(for: error))
     }
 
@@ -36,13 +34,16 @@ extension Failure {
         }
     }
 
-    /// 一次处理多个时，把没做成的合并成一条。
+    /// 一次处理多个时，把出错的合并成一条。
     init?(_ operation: Operation, _ failures: [(name: String, error: any Error)]) {
         guard let first = failures.first else { return nil }
-        guard failures.count > 1 else {
-            self.init(operation.title(for: first.name), first.error)
-            return
-        }
+        let unmoved = failures.filter { !Self.isMoved($0.error) }
+        let title =
+            switch unmoved.count {
+            case 0: Self.dockTitle
+            case 1: operation.title(for: unmoved[0].name)
+            default: operation.title(for: unmoved.count)
+            }
         // 提醒框放不下太多行。
         let shown = failures.count > 6 ? 5 : failures.count
         var lines = failures.prefix(shown).map {
@@ -50,7 +51,8 @@ extension Failure {
         }
         if failures.count > shown { lines.append(String(localized: "And \(failures.count - shown) more.")) }
         self.init(
-            title: operation.title(for: failures.count), reason: lines.joined(separator: "\n"),
+            title: title,
+            reason: failures.count == 1 ? Self.reason(for: first.error) : lines.joined(separator: "\n"),
             permission: failures.lazy.compactMap { Self.permission(for: $0.error) }.first)
     }
 
@@ -60,6 +62,13 @@ extension Failure {
         self.init(
             title: String(localized: "Can’t Read Hidden Items"),
             reason: String(localized: "Their records are damaged. The items are still in:\n\(paths)"))
+    }
+
+    private static var dockTitle: String { String(localized: "Can’t Update the Dock") }
+
+    /// 本体已经移好，不能再说「无法添加」或「无法移出」。
+    private static func isMoved(_ error: any Error) -> Bool {
+        error as? VaultError == .desktopNotUpdated
     }
 
     private static func reason(for error: any Error) -> String {

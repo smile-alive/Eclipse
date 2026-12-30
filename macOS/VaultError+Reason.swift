@@ -22,9 +22,9 @@ extension VaultError {
             String(localized: "Eclipse needs App Management permission. Turn it on, then try again.")
         case .notPermitted(.filesAndFolders):
             String(localized: "Eclipse needs permission to access this folder. Turn it on, then try again.")
-        case .moveFailed(let detail): String(localized: "The item couldn’t be moved: \(detail)")
-        case .desktopNotUpdated(let detail):
-            String(localized: "The item was moved, but its Dock icon or registration wasn’t updated: \(detail)")
+        case .moveFailed(let detail): String(localized: "The item couldn’t be moved. Try again. (\(detail))")
+        case .desktopNotUpdated:
+            String(localized: "The item was moved, but its Dock icon or registration wasn’t updated.")
         }
     }
 }
@@ -40,6 +40,7 @@ extension Obstacle {
         case .needsAdministrator: String(localized: "Moving it requires an administrator.")
         case .inCloud: String(localized: "It’s in iCloud Drive or another cloud service.")
         case .onAnotherVolume: String(localized: "It’s on a different disk.")
+        case .locked: String(localized: "It’s locked. Unlock it, then try again.")
         }
     }
 }

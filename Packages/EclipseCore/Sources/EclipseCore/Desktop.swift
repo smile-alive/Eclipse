@@ -25,11 +25,15 @@ public struct Desktop: Sendable {
         },
         setDockTiles: { tiles, section in
             CFPreferencesSetAppValue(section.rawValue as CFString, tiles as CFArray, dockDomain)
-            CFPreferencesAppSynchronize(dockDomain)
+            guard CFPreferencesAppSynchronize(dockDomain) else { throw CocoaError(.fileWriteUnknown) }
             // Dock 只在启动时读取固定图标。正常退出时它可能把手上的旧列表写回来，所以强制结束，系统会立刻重启它。
+            // 不看退出码，Dock 可能正好没在运行。
             try run("/usr/bin/killall", "-KILL", "Dock")
         },
-        register: { try run(lsregister, "-f", $0.fileSystemPath) },
+        register: {
+            guard try run(lsregister, "-f", $0.fileSystemPath) == 0 else { throw CocoaError(.executableLoad) }
+        },
+        // 不看退出码，对已经移走的路径它也返回 1。
         unregister: { try run(lsregister, "-u", $0.fileSystemPath) },
         forgetRecents: { sharedFileLists.removeFromRecents($0) },
         sidebarIndex: { sharedFileLists.sidebarIndex(of: $0) },
@@ -43,7 +47,8 @@ public struct Desktop: Sendable {
     private static let lsregister =
         "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
 
-    private static func run(_ tool: String, _ arguments: String...) throws {
+    @discardableResult
+    private static func run(_ tool: String, _ arguments: String...) throws -> Int32 {
         let process = Process()
         process.executableURL = URL(filePath: tool)
         process.arguments = arguments
@@ -51,6 +56,7 @@ public struct Desktop: Sendable {
         process.standardError = FileHandle.nullDevice
         try process.run()
         process.waitUntilExit()
+        return process.terminationStatus
     }
 
     /// `url` 在 Dock 中的位置和图标内容，没有固定时为 nil。
@@ -69,11 +75,13 @@ public struct Desktop: Sendable {
         if kept.count < tiles.count { try setDockTiles(kept, section) }
     }
 
-    func pin(_ tile: Data, at index: Int, in section: DockSection) throws {
+    /// 插入前去掉已经指向 `url` 的图标，隐藏中途中断时它会留下来。只比路径，同一个标识符的别的副本不动。
+    func pin(_ tile: Data, at index: Int, in section: DockSection, replacing url: URL) throws {
         // 读不到现有图标时不能写入，否则会清空用户的 Dock。
         guard var tiles = dockTiles(section),
             let tile = try PropertyListSerialization.propertyList(from: tile, format: nil) as? [String: Any]
         else { return }
+        tiles.removeAll { Self.tile($0, matches: url, nil) }
         tiles.insert(tile, at: min(index, tiles.count))
         try setDockTiles(tiles, section)
     }

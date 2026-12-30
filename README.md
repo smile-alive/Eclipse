@@ -118,14 +118,14 @@ sudo killall mds; sleep 5; sudo mdutil -i on /System/Volumes/Data
 They are in `~/Library/.eclipse.noindex`. Each item has its own folder, with a `record.plist` that says where the item came from.
 
 **Why won't an item go back?**
-Either its old folder is gone, or something with the same name is already there. Create the folder again or rename the other item, then try again.
+The alert tells you why. Usually the old folder is gone, something with the same name is already there, the app hasn't quit, or Eclipse is missing a permission. Fix that and try again.
 
 **Can I get my items back without Eclipse?**
 Yes. Open `~/Library/.eclipse.noindex` and look inside each item's folder.
 
 - A file or folder is inside `Files`. Drag it out.
 - An app is named `app.bundle`. Its `icon.png` and `record.plist` tell you which app it is. Rename it to `<name>.app` and drag it to Applications. If you opened the app recently, look in the `Applications` folder beside those files instead.
-- If you also see `fresh.bundle`, something interrupted Eclipse while it was hiding the app. Merge the contents of both bundles before you move the app.
+- If you see `fresh.bundle`, something interrupted Eclipse while it was hiding the app. If both bundles are there, move what is left in `app.bundle` into `fresh.bundle`, then treat `fresh.bundle` as the app. If you only see `fresh.bundle`, treat it as `app.bundle`.
 
 ## Uninstall
 

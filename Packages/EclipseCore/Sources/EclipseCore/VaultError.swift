@@ -13,8 +13,8 @@ public enum VaultError: Error, Equatable {
     case notPermitted(Permission)
     /// 附带系统给出的原因。
     case moveFailed(String)
-    /// 本体已经移好，但 Dock 或系统登记没有更新成功，附带原因。
-    case desktopNotUpdated(String)
+    /// 本体已经移好，但 Dock 或系统登记没有更新成功。
+    case desktopNotUpdated
 
     /// 「隐私与安全性」里需要打开的权限。
     public enum Permission: Sendable {

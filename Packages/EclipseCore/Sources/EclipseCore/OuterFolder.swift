@@ -15,13 +15,11 @@ enum OuterFolder {
                 .filter { [.creationDate, .modificationDate].contains($0.key) }
             if !files.fileExists(atPath: fresh.fileSystemPath) {
                 try files.createDirectory(at: fresh, withIntermediateDirectories: false)
-                guard
-                    copyfile(sealed.fileSystemPath, fresh.fileSystemPath, nil, copyfile_flags_t(COPYFILE_METADATA)) == 0
-                else {
-                    throw VaultError.lastSystemError
-                }
-                try copyQuarantine(from: sealed, to: fresh)
             }
+            // 上次可能刚建好就中断了，所以旧外层还在就再抄一遍属性。
+            guard copyfile(sealed.fileSystemPath, fresh.fileSystemPath, nil, copyfile_flags_t(COPYFILE_METADATA)) == 0
+            else { throw VaultError.lastSystemError }
+            try copyQuarantine(from: sealed, to: fresh)
             for name in try files.contentsOfDirectory(atPath: sealed.fileSystemPath) {
                 try Rename.move(
                     sealed.appending(path: name), to: fresh.appending(path: name), permission: .appManagement)
@@ -33,13 +31,18 @@ enum OuterFolder {
         try Rename.move(fresh, to: sealed, permission: .appManagement)
     }
 
-    /// 里面的内容能不能全部移走。改变一个文件夹的上级需要它本身可写，有一个不可写就会卡在一半。
-    /// 只认 EACCES：EPERM 是缺「App 管理」权限，留给移动时报告，系统那时才会询问用户。
-    static func canRenew(_ app: URL) throws -> Bool {
-        try FileManager.default
-            .contentsOfDirectory(at: app, includingPropertiesForKeys: [.isDirectoryKey])
-            .filter { try $0.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true }
-            .allSatisfy { access($0.fileSystemPath, W_OK) == 0 || errno != EACCES }
+    /// 里面的内容不能全部移走时抛出原因，否则会卡在一半。锁定的东西移不动，改变一个文件夹的上级还需要它本身可写。
+    /// 可写只认 EACCES：EPERM 是缺「App 管理」权限，留给移动时报告，系统那时才会询问用户。
+    static func checkRenewable(_ app: URL) throws {
+        let contents = try FileManager.default.contentsOfDirectory(
+            at: app, includingPropertiesForKeys: [.isDirectoryKey])
+        for url in contents {
+            if Obstacle.isLocked(url.fileSystemPath) { throw VaultError.blocked(.locked) }
+            let isDirectory = try url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true
+            if isDirectory, access(url.fileSystemPath, W_OK) != 0, errno == EACCES {
+                throw VaultError.blocked(.needsAdministrator)
+            }
+        }
     }
 
     static func finishInterruptedRenewal(in folder: URL) throws {

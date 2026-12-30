@@ -127,10 +127,12 @@ public struct Vault: Sendable {
             {
                 guard item.hasOriginalName, let index = item.record.dockIndex, let tile = item.record.dockTile
                 else { return }
-                try desktop.pin(tile, at: index, in: category.dockSection)
+                try desktop.pin(tile, at: index, in: category.dockSection, replacing: destination)
             },
             {
                 guard item.hasOriginalName, let index = item.record.sidebarIndex else { return }
+                // 隐藏中途中断时原来的那一项还在。
+                desktop.removeFromSidebar([destination])
                 desktop.addToSidebar(destination, index)
             },
             { discard(item.folder) })
@@ -189,20 +191,20 @@ public struct Vault: Sendable {
         guard fcntl(handle.fileDescriptor, F_FULLFSYNC) == 0 else { throw VaultError.lastSystemError }
     }
 
-    /// 本体移好之后的步骤。一步失败不影响其余的，全部做完再报告第一个错误。
+    /// 本体移好之后的步骤。一步失败不影响其余的，全部做完再报告。
     private func updateDesktop(_ steps: () throws -> Void...) throws {
-        var failure: (any Error)?
+        var hasFailed = false
         for step in steps {
-            do { try step() } catch { failure = failure ?? error }
+            do { try step() } catch { hasFailed = true }
         }
-        if let failure { throw VaultError.desktopNotUpdated(failure.localizedDescription) }
+        if hasFailed { throw VaultError.desktopNotUpdated }
     }
 
     private func conceal(_ url: URL, as category: Category, bundleIdentifier: String?, in folder: URL) throws {
         let hidden: URL
         switch category {
         case .app:
-            guard try OuterFolder.canRenew(url) else { throw VaultError.blocked(.needsAdministrator) }
+            try OuterFolder.checkRenewable(url)
             hidden = HiddenItem.sealedBundle(in: folder)
         case .document:
             let documents = HiddenItem.documentFolder(in: folder)

@@ -15,7 +15,10 @@ enum Rename {
         switch code {
         case EEXIST: throw VaultError.nameTaken
         case ENOENT where !FileManager.default.fileExists(atPath: folder): throw VaultError.folderMissing(folder)
-        case EPERM, EACCES: throw VaultError.notPermitted(permission)
+        case EPERM where Obstacle.isLocked(source.fileSystemPath): throw VaultError.blocked(.locked)
+        case EPERM: throw VaultError.notPermitted(permission)
+        // 普通的文件夹不可写，不是缺系统权限。
+        case EACCES: throw VaultError.blocked(.needsAdministrator)
         default: throw VaultError.system(code)
         }
     }
@@ -25,6 +28,8 @@ extension VaultError {
     static var lastSystemError: VaultError { system(errno) }
 
     fileprivate static func system(_ code: Int32) -> VaultError {
-        .moveFailed(NSError(domain: NSPOSIXErrorDomain, code: Int(code)).localizedDescription)
+        let error = NSError(domain: NSPOSIXErrorDomain, code: Int(code))
+        // localizedDescription 带着「未能完成该操作」，和提示的前半句重复。
+        return .moveFailed(error.localizedFailureReason ?? error.localizedDescription)
     }
 }

@@ -106,10 +106,22 @@ final class VaultTests {
         for name in ["Contents", "Icon"].prefix(step) {
             try files.moveItem(at: hidden.url.appending(path: name), to: fresh.appending(path: name))
         }
+        let quarantine = "01c1;6950a1b2;Safari;"
+        // 旧外层删掉之前，属性应当已经抄到新外层上了。
+        for folder in step == 3 ? [hidden.url, fresh] : [hidden.url] {
+            try files.setAttributes([.posixPermissions: 0o750], ofItemAtPath: folder.fileSystemPath)
+            #expect(
+                setxattr(folder.fileSystemPath, "com.apple.quarantine", quarantine, quarantine.utf8.count, 0, 0) == 0)
+        }
         if step == 3 { try files.removeItem(at: hidden.url) }
 
         try vault.restore(#require(try vault.hidden().first))
 
+        let attributes = try files.attributesOfItem(atPath: app.url.fileSystemPath)
+        #expect(attributes[.posixPermissions] as? Int == 0o750)
+        var value = [UInt8](repeating: 0, count: quarantine.utf8.count)
+        #expect(getxattr(app.url.fileSystemPath, "com.apple.quarantine", &value, value.count, 0, 0) == value.count)
+        #expect(String(decoding: value, as: UTF8.self) == quarantine)
         #expect(try files.contentsOfDirectory(atPath: app.url.fileSystemPath).sorted() == ["Contents", "Icon"])
         #expect(try String(contentsOf: app.url.appending(path: "Contents/note.txt"), encoding: .utf8) == "Diary")
         #expect(try vault.hidden().isEmpty)
@@ -335,11 +347,7 @@ final class VaultTests {
         try vault.hide(app.url)
         desktop.isRegistrationBroken = true
 
-        #expect {
-            try vault.restore(#require(try vault.hidden().first))
-        } throws: { error in
-            if case .desktopNotUpdated = error as? VaultError { true } else { false }
-        }
+        #expect(throws: VaultError.desktopNotUpdated) { try vault.restore(#require(try vault.hidden().first)) }
 
         #expect(files.fileExists(atPath: app.url.fileSystemPath))
         #expect(desktop.labels == ["Diary"])
@@ -386,11 +394,68 @@ final class VaultTests {
         try files.setAttributes([.posixPermissions: 0o500], ofItemAtPath: applications.fileSystemPath)
         defer { try? files.setAttributes([.posixPermissions: 0o700], ofItemAtPath: applications.fileSystemPath) }
 
-        #expect(throws: VaultError.notPermitted(.appManagement)) { try vault.hide(app.url) }
+        #expect(throws: VaultError.blocked(.needsAdministrator)) { try vault.hide(app.url) }
 
         #expect(files.fileExists(atPath: app.url.fileSystemPath))
         #expect(desktop.labels == ["Diary"])
         #expect(try files.contentsOfDirectory(atPath: library.appending(path: "store").fileSystemPath).isEmpty)
+    }
+
+    @Test func lockedItemsAreRefusedAndStayInPlace() throws {
+        let app = try makeApp("Diary")
+        let document = applications.appending(path: "note.txt")
+        try "note".write(to: document, atomically: true, encoding: .utf8)
+        let inner = try makeApp("Other")
+        let locked = [app.url, document, inner.url.appending(path: "Contents")].map(\.fileSystemPath)
+        for path in locked { #expect(chflags(path, UInt32(UF_IMMUTABLE)) == 0) }
+        // 不解除的话临时目录删不掉。
+        defer { for path in locked { chflags(path, 0) } }
+
+        for url in [app.url, document, inner.url] {
+            #expect(throws: VaultError.blocked(.locked)) { try vault.hide(url) }
+            #expect(files.fileExists(atPath: url.fileSystemPath))
+        }
+        #expect(try files.contentsOfDirectory(atPath: library.appending(path: "store").fileSystemPath).isEmpty)
+    }
+
+    @Test func fileLockedWhileHiddenCanBeRemovedAfterUnlocking() throws {
+        let document = applications.appending(path: "note.txt")
+        try "note".write(to: document, atomically: true, encoding: .utf8)
+        try vault.hide(document)
+        let hidden = try #require(try vault.hidden().first)
+        let path = hidden.url.fileSystemPath
+        #expect(chflags(path, UInt32(UF_IMMUTABLE)) == 0)
+        defer { chflags(path, 0) }
+
+        #expect(throws: VaultError.blocked(.locked)) { try vault.restore(hidden) }
+        #expect(files.fileExists(atPath: path))
+
+        #expect(chflags(path, 0) == 0)
+        try vault.restore(hidden)
+        #expect(files.fileExists(atPath: document.fileSystemPath))
+    }
+
+    /// 本体已经移进仓库、图标还没去掉时中断，移出后 Dock 和侧边栏里都只能有一份。
+    @Test(arguments: [true, false]) func restoreReplacesIconsLeftByAnInterruptedHide(isApp: Bool) throws {
+        let url: URL
+        if isApp {
+            url = try makeApp("Diary").url
+        } else {
+            url = applications.appending(path: "note.txt")
+            try "note".write(to: url, atomically: true, encoding: .utf8)
+        }
+        let tiles = [tile("Other"), tile("Diary", at: url), tile("Third")]
+        let sidebar = ["/before", url.fileSystemPath, "/after"]
+        if isApp { desktop.tiles = tiles } else { desktop.documentTiles = tiles }
+        desktop.sidebar = sidebar
+        try vault.hide(url)
+        if isApp { desktop.tiles = tiles } else { desktop.documentTiles = tiles }
+        desktop.sidebar = sidebar
+
+        try vault.restore(#require(try vault.hidden().first))
+
+        #expect((isApp ? desktop.labels : desktop.documentLabels) == ["Other", "Diary", "Third"])
+        #expect(desktop.sidebar == sidebar)
     }
 
     @Test func unreadableDockIsLeftAlone() throws {
