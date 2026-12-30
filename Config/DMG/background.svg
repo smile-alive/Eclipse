@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="400" viewBox="0 0 660 400" fill="none">
+  <rect width="660" height="400" fill="#F4F4F6"/>
+  <circle cx="330" cy="470" r="330" stroke="#E6E6EA" stroke-width="1.5"/>
+  <circle cx="330" cy="470" r="400" stroke="#EAEAED" stroke-width="1.5"/>
+  <circle cx="330" cy="470" r="470" stroke="#EDEDF0" stroke-width="1.5"/>
+  <!-- 月相从满月到新月，沿弧线指向右边的「应用程序」。 -->
+  <g fill="#FFFFFF" stroke="#2C2C30" stroke-width="1.5">
+    <circle cx="254" cy="180" r="11"/>
+    <circle cx="285" cy="164" r="12"/>
+    <circle cx="318" cy="156" r="13"/>
+    <circle cx="352" cy="158" r="14"/>
+    <circle cx="387" cy="170" r="15"/>
+  </g>
+  <g fill="#2C2C30">
+    <path d="M285 152A12 12 0 0 0 285 176A7.2 12 0 0 1 285 152Z"/>
+    <path d="M318 143A13 13 0 0 0 318 169A0.65 13 0 0 1 318 143Z"/>
+    <path d="M352 144A14 14 0 0 0 352 172A8.4 14 0 0 0 352 144Z"/>
+    <circle cx="387" cy="170" r="15"/>
+  </g>
+  <path d="M413 172L424 184L410 192" stroke="#2C2C30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
