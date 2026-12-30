@@ -1,0 +1,543 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@: %@" : {
+      "comment" : "One line per item that could not be added: item name, then the reason.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@：%2$@"
+          }
+        }
+      }
+    },
+    "A background service relies on its location." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有后台服务依赖它的位置。"
+          }
+        }
+      }
+    },
+    "A program in this folder is running. Quit it first." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件夹里有程序正在运行，请先退出。"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加"
+          }
+        }
+      }
+    },
+    "Add…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加…"
+          }
+        }
+      }
+    },
+    "An item with the same name is already in its original location. Rename or move that item, then try again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原来的位置已有同名项目。请把那个项目改名或移走，再试一次。"
+          }
+        }
+      }
+    },
+    "And %lld more." : {
+      "comment" : "Last line of a list of items that could not be added.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "另有 %lld 项。"
+          }
+        }
+      }
+    },
+    "Busy" : {
+      "comment" : "VoiceOver value for an item that is being opened or removed.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在处理"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        }
+      }
+    },
+    "Can’t Add %lld Items" : {
+      "comment" : "Alert title. The number is always 2 or more.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 项无法添加"
+          }
+        }
+      }
+    },
+    "Can’t Add Items" : {
+      "comment" : "Alert title. The file picker failed.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法添加"
+          }
+        }
+      }
+    },
+    "Can’t Add “%@”" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法添加「%@」"
+          }
+        }
+      }
+    },
+    "Can’t Hide “%@” Again" : {
+      "comment" : "Alert title. Hiding an app again after it quits failed.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法重新隐藏「%@」"
+          }
+        }
+      }
+    },
+    "Can’t Open %lld Items" : {
+      "comment" : "Alert title. The number is always 2 or more.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 项无法打开"
+          }
+        }
+      }
+    },
+    "Can’t Open “%@”" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法打开「%@」"
+          }
+        }
+      }
+    },
+    "Can’t Read Hidden Items" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取已隐藏的项目"
+          }
+        }
+      }
+    },
+    "Can’t Remove %lld Items" : {
+      "comment" : "Alert title. The number is always 2 or more.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 项无法移出"
+          }
+        }
+      }
+    },
+    "Can’t Remove “%@”" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法移出「%@」"
+          }
+        }
+      }
+    },
+    "Can’t Unlock Eclipse" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法解锁 Eclipse"
+          }
+        }
+      }
+    },
+    "Can’t Update the Dock" : {
+      "comment" : "Alert title. The item itself was moved successfully.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法更新程序坞"
+          }
+        }
+      }
+    },
+    "Eclipse Is Locked" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eclipse 已锁定"
+          }
+        }
+      }
+    },
+    "Eclipse needs App Management permission. Turn it on, then try again." : {
+      "comment" : "App Management is the name of a page in System Settings > Privacy & Security.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eclipse 需要「App 管理」权限。打开后再试一次。"
+          }
+        }
+      }
+    },
+    "Eclipse needs permission to access this folder. Turn it on, then try again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eclipse 需要访问这个文件夹的权限。打开后再试一次。"
+          }
+        }
+      }
+    },
+    "Hides apps, files, and folders" : {
+      "comment" : "VoiceOver hint for the Add button in the empty window.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏 App、文件和文件夹"
+          }
+        }
+      }
+    },
+    "It includes a system extension." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它带有系统扩展。"
+          }
+        }
+      }
+    },
+    "It’s Eclipse itself." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它就是 Eclipse。"
+          }
+        }
+      }
+    },
+    "It’s a symbolic link, is inside an app, or no longer exists." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它是符号链接、在 App 里面，或者已经不存在。"
+          }
+        }
+      }
+    },
+    "It’s in iCloud Drive or another cloud service." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它在 iCloud 云盘或其他云盘里。"
+          }
+        }
+      }
+    },
+    "It’s on a different disk." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它在其他磁盘上。"
+          }
+        }
+      }
+    },
+    "Lock" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁定"
+          }
+        }
+      }
+    },
+    "Moving it requires an administrator." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移动它需要管理员权限。"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好"
+          }
+        }
+      }
+    },
+    "Open" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开"
+          }
+        }
+      }
+    },
+    "Open Eclipse" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 Eclipse"
+          }
+        }
+      }
+    },
+    "Open System Settings" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开系统设置"
+          }
+        }
+      }
+    },
+    "Quit Eclipse" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退出 Eclipse"
+          }
+        }
+      }
+    },
+    "Quit and Remove from Eclipse" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退出并移出"
+          }
+        }
+      }
+    },
+    "Quit the app first." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先退出这个 App。"
+          }
+        }
+      }
+    },
+    "Remove from Eclipse" : {
+      "comment" : "Puts the item back in its original location. Nothing is deleted.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移出"
+          }
+        }
+      }
+    },
+    "Running" : {
+      "comment" : "VoiceOver value for an app that is running.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在运行"
+          }
+        }
+      }
+    },
+    "The folder “%@” no longer exists. Create it again, then try again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件夹「%@」不在了。请重新建好，再试一次。"
+          }
+        }
+      }
+    },
+    "The item couldn’t be moved: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移动失败：%@"
+          }
+        }
+      }
+    },
+    "The item was moved, but its Dock icon or registration wasn’t updated: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目已经移好，但程序坞图标或系统登记没有更新：%@"
+          }
+        }
+      }
+    },
+    "Their records are damaged. The items are still in:\n%@" : {
+      "comment" : "Followed by one folder path per line.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "记录损坏了，东西还在这里：\n%@"
+          }
+        }
+      }
+    },
+    "This folder contains apps. Add the apps instead." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件夹里有 App，请直接添加 App。"
+          }
+        }
+      }
+    },
+    "Unlock…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解锁…"
+          }
+        }
+      }
+    },
+    "Deselect" : {
+      "comment" : "VoiceOver action on a selected item.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消选中"
+          }
+        }
+      }
+    },
+    "Select" : {
+      "comment" : "VoiceOver action that adds an item to the selection.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选中"
+          }
+        }
+      }
+    },
+    "Zoom In" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放大"
+          }
+        }
+      }
+    },
+    "Zoom Out" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缩小"
+          }
+        }
+      }
+    },
+    "macOS or other apps need it to stay where it is." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 或其他 App 需要它留在原处。"
+          }
+        }
+      }
+    },
+    "show your hidden items" : {
+      "comment" : "The system adds “Eclipse is trying to” before this text.",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示隐藏的项目"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
