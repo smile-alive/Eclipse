@@ -139,4 +139,4 @@ Bug reports, fixes and translations are welcome. [CONTRIBUTING.md](CONTRIBUTING.
 
 ## License
 
-Eclipse is released under the [MIT License](LICENSE). The SwiftUI Pro skill in `.agents/skills` is by Paul Hudson and has [its own MIT License](https://github.com/twostraws/SwiftUI-Agent-Skill).
+Eclipse is released under the [MIT License](LICENSE).

@@ -139,4 +139,4 @@ sudo killall mds; sleep 5; sudo mdutil -i on /System/Volumes/Data
 
 ## 许可证
 
-Eclipse 采用 [MIT 许可证](LICENSE)。`.agents/skills` 里的 SwiftUI Pro skill 由 Paul Hudson 编写，使用[它自己的 MIT 许可证](https://github.com/twostraws/SwiftUI-Agent-Skill)。
+Eclipse 采用 [MIT 许可证](LICENSE)。
