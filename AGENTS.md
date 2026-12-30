@@ -2,7 +2,7 @@
 
 Eclipse 是 macOS 27 上的菜单栏工具，用 Swift 和 SwiftUI 写成，用来隐藏第三方 App、文件和文件夹。
 
-动手前先读 [README.zh-CN.md](README.zh-CN.md)，了解它做什么、哪些东西不能添加、有哪些限制。这份文档只讲改代码时要知道的事。
+动手前先读 [README.zh-CN.md](README.zh-CN.md)，了解它做什么、怎么用。再读 [docs/prd.md](docs/prd.md)，每个功能的规则和边界情况都写在那里。这份文档只讲改代码时要知道的事。
 
 文中有三个词会反复出现，代码注释里也这样用：
 
@@ -29,10 +29,14 @@ Eclipse 移动的是用户真实的 App 和文件，出一次错就可能找不�
 ## 跑起来
 
 ```sh
-cp Config/Local.xcconfig.example Config/Local.xcconfig   # 填入 Team ID
-make check                                               # lint、测试、构建
-make run                                                 # 启动 Debug 版
+make hooks   # 每次提交前自动跑 make lint，克隆后跑一次
+make check   # lint、测试、构建
+make run     # 启动 Debug 版，要先设置 APP_TEAM_ID
 ```
+
+签名用的 Team ID 从环境变量 `APP_TEAM_ID` 读，设置方法见 [README.zh-CN.md](README.zh-CN.md) 的「安装」。没设置时，`make build` 和 `make check` 用临时签名，只能确认编译通过，`make run`、`make install` 和 `make dmg` 会报错退出。Xcode 读不到这个变量，所以需要签名的构建都用 `make`。
+
+`APP_BUNDLE_PREFIX` 平时不要设置。它会改变 App 的标识符，系统会把 Eclipse 当成另一个 App，重新询问权限，但用的还是同一个仓库。
 
 `Eclipse.xcodeproj` 是从 `project.yml` 生成的，改工程设置要改 `project.yml`。增删文件后跑 `make generate`，`make build` 也会自动先生成一遍。
 
@@ -49,45 +53,40 @@ Debug 版和 Release 版的标识符相同，用的是同一个仓库，同时�
 | `make test` | 运行 EclipseCore 的单元测试 |
 | `make lint` | 检查格式和 lint 规则，有任何问题都算失败 |
 | `make format` | 直接改写源码，统一格式 |
-| `make package` | 构建 Release 版 |
-| `make dmg` | 构建 Release 版，打包成 `build/Eclipse.dmg` |
+| `make dmg` | 构建 Release 版，打包成 `build/Eclipse-<版本>.dmg` |
 | `make install` | 构建 Release 版，替换 `/Applications/Eclipse.app` 并启动 |
 | `make clean` | 把构建产物和生成的工程移到废纸篓 |
 
-`make dmg` 需要 uv，版本写在 `mise.toml` 里。打出来的 DMG 只有开发证书签名，没有公证，只适合装在自己的 Mac 上。
+`make dmg` 需要 Python 3，第一次运行时会把 dmgbuild 装到 `build/` 里。打出来的 DMG 只有开发证书签名，没有公证，只适合装在自己的 Mac 上。
 
 ## 隐藏是怎么做到的
 
+什么东西不能添加、什么时候不能移出、失败后东西在哪里，这些产品规则都在 [docs/prd.md](docs/prd.md) 的第 4 节。这里只讲本体在仓库里怎么放。
+
 每样东西在仓库里有自己的文件夹，名字是一个 UUID。里面的 `record.plist` 记着它原来的路径，以及它在 Dock 和侧边栏里的位置。
 
-**添加 App** 时，Eclipse 把它改名为 `app.bundle`，注销系统登记，从 Dock 和「最近使用的项目」里移除，再把图标存成 `icon.png`。
+**App 有两种形态。** 藏好时叫 `app.bundle`，系统认不出它是 App，图标另存在旁边的 `icon.png` 里。打开时改名为 `Applications/<名字>.app` 再启动，退出后又改回 `app.bundle`。它始终没有离开仓库，移出时才回到原路径。
 
-**打开 App** 时，把它改名为 `Applications/<名字>.app` 再启动，它始终没有离开仓库。退出几秒后，Eclipse 重新把它藏好。如果它正在更新自己，就等更新完。
-
-**移出 App** 时，如果它正在运行，先请它退出，然后放回原路径，重新登记，把图标放回 Dock 原来的位置。
-
-**文件和文件夹**简单一些。添加时移到 `Files/<原名>`，并从 Dock、访达侧边栏和「最近使用的项目」里移除。打开时用默认 App 直接打开仓库里的那一份，修改也存在那里。移出时放回原来的文件夹，如果打开期间改过名，就用新名字。
-
-原位置已经有同名的东西，或者原来的文件夹不在了，Eclipse 都会拒绝移出。
+**文件和文件夹只有一种形态。** 它们放在 `Files/<原名>`，打开和移出用的都是这一份。
 
 ## 代码在哪里
 
-规则和计算放在 `EclipseCore`，界面放在 `App`。`App` 没有测试 target，所以能脱离界面说清楚的逻辑都要写进 Core，这样才测得到。
+规则和计算放在 `EclipseCore`，界面放在 `macOS`，图标和界面文字放在 `Shared`。`macOS` 没有测试 target，所以能脱离界面说清楚的逻辑都要写进 Core，这样才测得到。
 
 | 要改什么 | 去哪里 |
 | --- | --- |
 | 隐藏、移出、打开的流程 | `Vault.swift`，启动和退出 App 在 `Launching.swift` |
 | 隐藏文件夹里的结构和记录 | `HiddenItem.swift` |
-| 哪些东西不能添加 | `Obstacle.swift`，对应的说明文字在 `App/VaultError+Reason.swift` |
+| 哪些东西不能添加 | `Obstacle.swift`，对应的说明文字在 `macOS/VaultError+Reason.swift` |
 | App 和文件的不同处理 | `Category.swift` |
 | Dock、登记表、侧边栏、最近使用 | `Desktop.swift`、`SharedFileLists.swift` |
 | 退出后何时重新藏好 | `IdleApps.swift` |
 | 选中规则、网格位置 | `Selection.swift`、`TileLayout.swift` |
-| 解锁、排队、提醒等界面状态 | `App/Library.swift` |
-| 图标网格、单个图标、框选 | `App/ItemGrid.swift`、`ItemTile.swift`、`MarqueeSelection.swift` |
-| 拖进窗口 | `App/DropTarget.swift`、`DropHighlight.swift` |
-| 菜单和快捷键 | `App/ItemCommands.swift` |
-| Dock 图标、焦点、关窗和退出 | `App/AppDelegate.swift` |
+| 解锁、排队、提醒等界面状态 | `macOS/Library.swift` |
+| 图标网格、单个图标、框选 | `macOS/ItemGrid.swift`、`ItemTile.swift`、`MarqueeSelection.swift` |
+| 拖进窗口 | `macOS/DropTarget.swift`、`DropHighlight.swift` |
+| 菜单和快捷键 | `macOS/ItemCommands.swift` |
+| Dock 图标、焦点、关窗和退出 | `macOS/AppDelegate.swift` |
 
 App、文件和文件夹走同一套流程，差异都收在 `Category` 里，不要为某一种另写一份。
 
@@ -111,7 +110,7 @@ App、文件和文件夹走同一套流程，差异都收在 `Category` 里，�
 
 **App 和 Core 的并发默认值不同。** App 默认在 MainActor 上，慢的操作要放进 `Library.offMain`。Core 没有默认隔离。
 
-**DMG 的背景图要改名。** 访达开着「显示隐藏文件」时，会把 `.background.tiff` 列出来，窗口就多出滚动条。`Config/DMG/settings.py` 在打包时把它改成了 `._` 开头的名字。
+**DMG 的背景图要改名。** 访达开着「显示隐藏文件」时，会把 `.background.tiff` 列出来，窗口就多出滚动条。`DMG/settings.py` 在打包时把它改成了 `._` 开头的名字。
 
 ## 做事的方式
 
@@ -137,7 +136,7 @@ Eclipse 只做一件事：把东西藏进来，能打开，能移出。操作只
 - 默认用 `struct` 和 `enum`。只有要共享状态时才用 `final class`，并加上 `@Observable`。
 - 并发只用 `async`/`await` 和 `Task`，不用 `DispatchQueue` 和回调。
 - 一个文件只放一个主要类型，文件名和类型名相同。只有扩展的文件按用途命名，例如 `Launching.swift`、`VaultError+Reason.swift`。
-- 能不公开就不公开。Core 里只有 `App` 用得到的接口才标 `public`，接口用到 Foundation 类型时写 `public import Foundation`。
+- 能不公开就不公开。Core 里只有界面用得到的接口才标 `public`，接口用到 Foundation 类型时写 `public import Foundation`。
 - 命名用完整的词，布尔值以 `is`、`has`、`can` 开头。名字能说清楚的，就不用注释补充。
 
 ### 出错时怎么办
@@ -180,7 +179,7 @@ Core 抛出 `VaultError`，`Failure` 把它变成标题和原因，再由界面�
 
 ## 文案
 
-英文是源语言，中文是翻译，其他语言显示英文。命令行构建不会更新翻译表，新增文字后，要在 `App/Localizable.xcstrings` 里手动加上中文。
+英文是源语言，中文是翻译，其他语言显示英文。命令行构建不会更新翻译表，新增文字后，要在 `Shared/Localizable.xcstrings` 里手动加上中文。
 
 用短句，像平时说话那样写。先说怎么了，再说怎么办，例如「文件夹里有程序正在运行，请先退出。」不写内部细节、客套话和感叹号。
 
@@ -209,7 +208,7 @@ swift test --package-path Packages/EclipseCore --filter VaultTests   # 只跑一
 
 ### 测试界面
 
-测试界面要用假数据，不要解锁真实的仓库。可以写一个临时小程序，把 `App` 里的视图编译进去，用环境变量 `CFFIXED_USER_HOME` 把用户目录换成临时目录。程序开头要确认 `URL.homeDirectory` 真的换了。
+测试界面要用假数据，不要解锁真实的仓库。可以写一个临时小程序，把 `macOS` 里的视图编译进去，用环境变量 `CFFIXED_USER_HOME` 把用户目录换成临时目录。程序开头要确认 `URL.homeDirectory` 真的换了。
 
 换用户目录只能隔离文件，系统登记表仍然是真的。所以不要拿真实的 App 试，试完用 `lsregister -u` 注销测试 App。
 
@@ -220,6 +219,6 @@ App 不在前台时，SwiftUI 的点击和拖动手势收不到用 `NSEvent` 合
 1. 跑 `make check`，要全部通过，没有警告。
 2. 如果改了移动、打开或重新藏好的流程，用测试 App 走一遍：添加、打开、退出后自动藏好、运行中移出。
 3. 如果改了界面，看一遍浅色、深色和长文件名。窗口的样子变了，还要更新 `docs/images` 里的截图。截图只用虚构的文件，不要拍到真实的仓库。
-4. 如果改了行为、快捷键或限制，同时更新 `README.md` 和 `README.zh-CN.md`。踩到新的坑，记到这份文档里。
+4. 如果改了行为、快捷键或限制，同时更新 `docs/prd.md`、`README.md` 和 `README.zh-CN.md`。踩到新的坑，记到这份文档里。
 
-提交用 Conventional Commits，一个主题一次提交，不混入无关的改动。历史保持单线，不产生 merge commit。`Config/Local.xcconfig`、`build/` 和生成的 `Eclipse.xcodeproj` 不要提交。
+提交用 Conventional Commits，一个主题一次提交，不混入无关的改动。历史保持单线，不产生 merge commit。Team ID、`build/` 和生成的 `Eclipse.xcodeproj` 不要提交。

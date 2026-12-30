@@ -14,11 +14,25 @@
 
 Drag an app, a file or a folder into Eclipse, and it disappears from the rest of your Mac. You won't find it in its old folder, the Dock, the Finder sidebar or Spotlight. Other software, such as an uninstaller, won't list it either.
 
-You can still use everything you hide. Double-click an app in Eclipse to run it. A few seconds after you quit the app, Eclipse hides it again. Files open in their usual app, and your edits are saved to the hidden file.
+## Features
 
-The window needs Touch ID or your Mac login password, and it locks again when you close it. When you take something out of Eclipse, it goes back to the folder it came from.
+You can still use everything you hide. Double-click an app in Eclipse to run it. A few seconds after you quit the app, Eclipse hides it again. Files open in their usual app, and your edits are saved to the hidden file. To look at a file without opening it, press Space.
 
-## Is my data safe?
+The window needs Touch ID or your Mac login password, and it locks again when you close it. When you take something out of Eclipse, it goes back to the folder it came from, and to its old place in the Dock and the Finder sidebar.
+
+### What you can't add
+
+Eclipse refuses items that would break, or that it couldn't put back safely.
+
+- **Some apps.** Quit a running app before you add it. Eclipse can't take apps that include a system extension, because macOS requires those to stay in `/Applications`. It also can't take system apps or anything else that only an administrator can move.
+- **Items a background service depends on.** If a launchd settings file mentions the item's path, moving the item would stop that service.
+- **Some folders.** Eclipse can't hide a folder that has apps directly inside it, so add the apps instead. If a program inside a folder is running, quit it first.
+- **Anything in iCloud Drive or another cloud service.** Moving it out would delete it from the cloud and from your other devices.
+- **Anything on another disk.** Moving between disks means copying and then deleting, and Eclipse never does that.
+- **Places macOS relies on.** These are standard folders such as Desktop and Documents, and everything in Library.
+- **Symbolic links, and files inside an app.**
+
+### Is my data safe?
 
 Eclipse never copies, deletes or overwrites what you hide. It moves each item by renaming it on the same disk. It doesn't touch the folders where apps keep their data.
 
@@ -35,16 +49,16 @@ There is no download yet, so you build Eclipse yourself. You need:
 
 Clone this repository, open a terminal in it, and follow these steps.
 
-1. Copy the example signing settings.
-
-   ```bash
-   cp Config/Local.xcconfig.example Config/Local.xcconfig
-   ```
-
-2. Find your Team ID. This command prints your certificate, and the Team ID is the value after `OU`. Put it in `Config/Local.xcconfig`.
+1. Find your Team ID. This command prints your certificate, and the Team ID is the value after `OU`.
 
    ```bash
    security find-certificate -c "Apple Development" -p | openssl x509 -noout -subject
+   ```
+
+2. Add this line to your shell profile, such as `~/.zshrc`. Replace `<team id>` with your Team ID, then open a new terminal.
+
+   ```bash
+   export APP_TEAM_ID=<team id>
    ```
 
 3. Build Eclipse, copy it to `/Applications` and open it.
@@ -82,19 +96,7 @@ Selecting works as it does in Finder. Cmd-click items or drag a box around them 
 | Cmd+Plus and Cmd+Minus | Make icons larger or smaller |
 | Cmd+L | Lock the window |
 
-## What you can't add
-
-Eclipse refuses items that would break, or that it couldn't put back safely.
-
-- **Some apps.** Quit a running app before you add it. Eclipse can't take apps that include a system extension, because macOS requires those to stay in `/Applications`. It also can't take system apps or anything else that only an administrator can move.
-- **Items a background service depends on.** If a launchd settings file mentions the item's path, moving the item would stop that service.
-- **Some folders.** Eclipse can't hide a folder that has apps directly inside it, so add the apps instead. If a program inside a folder is running, quit it first.
-- **Anything in iCloud Drive or another cloud service.** Moving it out would delete it from the cloud and from your other devices.
-- **Anything on another disk.** Moving between disks means copying and then deleting, and Eclipse never does that.
-- **Places macOS relies on.** These are standard folders such as Desktop and Documents, and everything in Library.
-- **Symbolic links, and files inside an app.**
-
-## Good to know
+### Good to know
 
 **Close a file before you add it.** Eclipse can't tell whether another app is editing the file. If one is, that app may save a new copy in the old place. The same goes for databases such as a photo library.
 
@@ -133,7 +135,27 @@ Take everything out first. Items you leave in Eclipse stay hidden after you dele
 2. Quit Eclipse from its menu bar icon.
 3. Move Eclipse.app to the Trash.
 
-## Contributing
+## Development
+
+`Eclipse.xcodeproj` is generated from `project.yml` and isn't checked in. You can build and test without setting `APP_TEAM_ID`. Xcode doesn't read that variable, so use `make` for any build that has to be signed.
+
+```bash
+make hooks       # check formatting before every commit
+make generate    # generate the project
+make check       # check formatting, test and build
+make dmg         # pack build/Eclipse-<version>.dmg, needs Python 3
+make help        # list all commands
+```
+
+The DMG isn't notarized, so macOS blocks it on other people's Macs.
+
+| Path | Contents |
+| --- | --- |
+| `Packages/EclipseCore` | The rules for hiding, opening and removing items, with unit tests |
+| `macOS` | The interface |
+| `Shared` | The app icon and the interface text |
+| `DMG` | The layout and background of the DMG window |
+| `docs/prd.md` | How each feature behaves, in Chinese |
 
 Bug reports, fixes and translations are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to set up the project and what to check before you send a change. To report a security problem or lost data, see [SECURITY.md](SECURITY.md).
 

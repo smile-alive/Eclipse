@@ -6,9 +6,10 @@ Eclipse does one job. You add things, open them and take them out again. Please 
 
 ## Set up
 
-Follow the [install steps in the README](README.md#install) up to the point where you fill in your Team ID. Then run:
+Install the tools listed in the [README](README.md#install). `make run` also needs `APP_TEAM_ID`, which the same section explains. Then run:
 
 ```bash
+make hooks   # run make lint before every commit
 make check   # lint, test and build
 make run     # quit the running Eclipse and open the Debug build
 ```
@@ -30,7 +31,7 @@ Don't try out code on `~/Library/.eclipse.noindex`. The unit tests use temporary
 
 ## Where the code is
 
-`Packages/EclipseCore` holds the rules and has unit tests. `App` holds the interface and has none, so put logic in `EclipseCore` when you can.
+`Packages/EclipseCore` holds the rules and has unit tests. `macOS` holds the interface and has none, so put logic in `EclipseCore` when you can.
 
 [AGENTS.md](AGENTS.md) goes further. It lists which file to change for what, the traps we have run into, and the conventions for code, interface and wording. It is in Chinese, and so are the code comments. You can write your comments and pull request in English.
 
@@ -40,8 +41,8 @@ Don't try out code on `~/Library/.eclipse.noindex`. The unit tests use temporary
 - Keep a pull request to one change, and say how you tested it.
 - Add a test for new logic.
 - For a change to the interface, include screenshots in light and dark mode. Use made-up files.
-- Write interface text in English, and add the Simplified Chinese translation to `App/Localizable.xcstrings` by hand. If you don't know Chinese, say so in the pull request.
-- If you change what Eclipse does, update both `README.md` and `README.zh-CN.md`.
+- Write interface text in English, and add the Simplified Chinese translation to `Shared/Localizable.xcstrings` by hand. If you don't know Chinese, say so in the pull request.
+- If you change what Eclipse does, update `docs/prd.md`, `README.md` and `README.zh-CN.md`. If you don't know Chinese, describe the change in the pull request instead.
 - Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages, for example `fix(core): keep the original name when a file is restored`.
 
 ## Reporting a bug
