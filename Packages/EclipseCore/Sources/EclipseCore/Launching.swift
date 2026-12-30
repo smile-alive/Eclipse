@@ -20,7 +20,9 @@ extension HiddenItem {
     public func quit() async {
         guard isApp else { return }
         let path = url.fileSystemPath
-        let instances = NSWorkspace.shared.runningApplications.filter { $0.bundleURL?.fileSystemPath == path }
+        let instances = NSWorkspace.shared.runningApplications.filter {
+            $0.bundleURL.map { AppTranslocation.originalPath(of: $0.fileSystemPath) } == path
+        }
         for instance in instances { instance.terminate() }
         let start = ContinuousClock.now
         var isInFront = false
