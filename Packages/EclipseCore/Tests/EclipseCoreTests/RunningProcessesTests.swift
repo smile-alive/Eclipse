@@ -44,8 +44,9 @@ extension VaultTests {
         let process = Process()
         let input = Pipe()
         // 直接运行脚本时，Process 会去掉路径开头的 /private，和临时目录的真实路径对不上。
-        // 交给 sh 运行，参数原样传过去，进程的样子和系统按 #! 启动时一样。
-        process.executableURL = URL(filePath: "/bin/sh")
+        // 交给 bash 运行，参数原样传过去，进程的样子和系统按 #! 启动时一样。
+        // 不用 sh：它启动后马上换成 bash，切换的几毫秒里读不到参数，测试会偶尔失败。
+        process.executableURL = URL(filePath: "/bin/bash")
         process.arguments = [app.appending(path: "Contents/MacOS/Diary").fileSystemPath]
         process.standardInput = input
         try process.run()
