@@ -15,12 +15,13 @@ struct LibraryView: View {
 
     var body: some View {
         ZStack {
+            // 空的时候也留着网格：网格和第一个图标一起出现的话，只有网格淡入，图标不会放大。
+            ItemGrid(library: library, isDropping: drop.phase != .idle)
+                .opacity(drop.phase == .idle ? 1 : 0.45)
+                .allowsHitTesting(!library.items.isEmpty)
+                .accessibilityHidden(library.items.isEmpty)
             if library.items.isEmpty {
                 EmptyHint(isDropping: drop.phase != .idle) { library.isPicking = true }
-                    .transition(.opacity)
-            } else {
-                ItemGrid(library: library, isDropping: drop.phase != .idle)
-                    .opacity(drop.phase == .idle ? 1 : 0.45)
                     .transition(.opacity)
             }
         }

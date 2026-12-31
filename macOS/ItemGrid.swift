@@ -62,9 +62,11 @@ struct ItemGrid: View {
                     }
                     .transition(ZoomTransition(start: 0.5, end: 1.25, reduceMotion: reduceMotion))
                 }
-                AddTile(size: size) { library.isPicking = true }
-                    .opacity(isDropping ? 0 : 1)
-                    .frame(maxHeight: .infinity, alignment: .top)
+                if !library.items.isEmpty {
+                    AddTile(size: size) { library.isPicking = true }
+                        .opacity(isDropping ? 0 : 1)
+                        .frame(maxHeight: .infinity, alignment: .top)
+                }
             }
             .scrollTargetLayout()
             .onGeometryChange(for: CGFloat.self, of: \.size.width) { width = $0 }
