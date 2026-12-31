@@ -2326,6 +2326,9 @@
                 }
               ]
             },
+            "Gckoy/Umr6f": {
+              "fill": "$window-button-inactive"
+            },
             "Q1dIey": {
               "children": [
                 {
@@ -2546,6 +2549,9 @@
                 }
               ]
             },
+            "Gckoy/Umr6f": {
+              "fill": "$window-button-inactive"
+            },
             "Q1dIey": {
               "children": [
                 {
@@ -2594,6 +2600,9 @@
                   "name": "ItemGrid"
                 }
               ]
+            },
+            "Gckoy/Umr6f": {
+              "fill": "$window-button-inactive"
             },
             "Q1dIey": {
               "children": [
@@ -2658,6 +2667,9 @@
                 }
               ]
             },
+            "Gckoy/Umr6f": {
+              "fill": "$window-button-inactive"
+            },
             "Q1dIey": {
               "children": [
                 {
@@ -2706,6 +2718,9 @@
                   "name": "ItemGrid"
                 }
               ]
+            },
+            "Gckoy/Umr6f": {
+              "fill": "$window-button-inactive"
             },
             "Q1dIey": {
               "children": [
@@ -2756,6 +2771,9 @@
                 }
               ]
             },
+            "Gckoy/Umr6f": {
+              "fill": "$window-button-inactive"
+            },
             "Q1dIey": {
               "children": [
                 {
@@ -2804,6 +2822,9 @@
                   "name": "ItemGrid"
                 }
               ]
+            },
+            "Gckoy/Umr6f": {
+              "fill": "$window-button-inactive"
             },
             "Q1dIey": {
               "children": [
@@ -2854,6 +2875,9 @@
                 }
               ]
             },
+            "Gckoy/Umr6f": {
+              "fill": "$window-button-inactive"
+            },
             "Q1dIey": {
               "children": [
                 {
@@ -2903,6 +2927,9 @@
                 }
               ]
             },
+            "Gckoy/Umr6f": {
+              "fill": "$window-button-inactive"
+            },
             "Q1dIey": {
               "children": [
                 {
@@ -2951,9 +2978,23 @@
                   "id": "WfI0j",
                   "type": "ref",
                   "ref": "W4tz0",
-                  "name": "LockedView"
+                  "name": "LockedView",
+                  "descendants": {
+                    "Ojtzt": {
+                      "variant": {
+                        "buttonStyle": "bordered"
+                      }
+                    },
+                    "Ojtzt/VQ0BS": {
+                      "content": "解锁…",
+                      "fontFamily": "$font-ui"
+                    }
+                  }
                 }
               ]
+            },
+            "dZ00O/Umr6f": {
+              "fill": "$window-button-inactive"
             },
             "dqxe3": {
               "children": [
@@ -2973,7 +3014,7 @@
                       "content": "无法解锁 Eclipse"
                     },
                     "z4mykB": {
-                      "content": "未设置密码。"
+                      "content": "未设定密码。"
                     }
                   }
                 }
@@ -3298,6 +3339,31 @@
                       "content": "窗口"
                     }
                   ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZThLP",
+                  "name": "帮助",
+                  "height": 24,
+                  "cornerRadius": 12,
+                  "padding": [
+                    0,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "pkU1e",
+                      "name": "帮助",
+                      "fill": "$label",
+                      "fontFamily": "$font-cjk",
+                      "fontSize": "$text-body",
+                      "fontWeight": "normal",
+                      "lineHeight": 1.25,
+                      "content": "帮助"
+                    }
+                  ]
                 }
               ]
             },
@@ -3346,7 +3412,7 @@
                           "content": "打开"
                         },
                         "TCiVY": {
-                          "content": "⌘↓",
+                          "content": "⌘▼",
                           "enabled": true
                         }
                       }
@@ -3566,6 +3632,31 @@
                       "content": "窗口"
                     }
                   ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZIIxd",
+                  "name": "帮助",
+                  "height": 24,
+                  "cornerRadius": 12,
+                  "padding": [
+                    0,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "IMSZm",
+                      "name": "帮助",
+                      "fill": "$label",
+                      "fontFamily": "$font-cjk",
+                      "fontSize": "$text-body",
+                      "fontWeight": "normal",
+                      "lineHeight": 1.25,
+                      "content": "帮助"
+                    }
+                  ]
                 }
               ]
             },
@@ -3614,7 +3705,7 @@
                           "content": "打开"
                         },
                         "Cjh4N": {
-                          "content": "⌘↓",
+                          "content": "⌘▼",
                           "enabled": true
                         }
                       }
@@ -3832,6 +3923,31 @@
                       "fontWeight": "normal",
                       "lineHeight": 1.25,
                       "content": "窗口"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "a869Y",
+                  "name": "帮助",
+                  "height": 24,
+                  "cornerRadius": 12,
+                  "padding": [
+                    0,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "yIoW2",
+                      "name": "帮助",
+                      "fill": "$label",
+                      "fontFamily": "$font-cjk",
+                      "fontSize": "$text-body",
+                      "fontWeight": "normal",
+                      "lineHeight": 1.25,
+                      "content": "帮助"
                     }
                   ]
                 }
@@ -8650,6 +8766,17 @@
                                           ]
                                         }
                                       ]
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "hQpBN",
+                                      "x": 0,
+                                      "y": 51,
+                                      "name": "工具栏分隔线",
+                                      "context": "系统画的，窗口不在前台时才有",
+                                      "width": 640,
+                                      "height": 1,
+                                      "fill": "$separator"
                                     },
                                     {
                                       "type": "frame",
