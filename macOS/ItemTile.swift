@@ -13,6 +13,7 @@ struct ItemTile: View {
     let select: (Bool) -> Void
     /// 双击打开之前调用，找回被第一下单击清掉的多选。
     let doubleClick: () -> Void
+    let secondaryClick: () -> Void
     let open: () -> Void
     let remove: () -> Void
 
@@ -62,6 +63,7 @@ struct ItemTile: View {
             Button("Open", action: open)
             Button(.remove(quittingApp: removalQuitsApp), action: remove)
         }
+        .background(SecondaryPress(action: secondaryClick))
         .disabled(isPending)
         .help(name)
         .accessibilityLabel(name)

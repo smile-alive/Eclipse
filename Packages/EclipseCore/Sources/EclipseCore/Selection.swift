@@ -19,6 +19,11 @@ public struct Selection<ID: Hashable & Sendable>: Equatable, Sendable {
         if idsBeforeClick.contains(id) { ids = idsBeforeClick }
     }
 
+    /// 右键点在选中项上时保留多选，菜单作用于全部选中项。
+    public mutating func secondaryClick(_ id: ID) {
+        if !contains(id) { ids = [id] }
+    }
+
     /// 按列表的顺序移动，选中多个时从靠近移动方向的那个算起。还没有选中时，向后选第一个，向前选最后一个。
     public mutating func move(by offset: Int, in list: [ID]) {
         guard let current = offset > 0 ? list.lastIndex(where: contains) : list.firstIndex(where: contains) else {

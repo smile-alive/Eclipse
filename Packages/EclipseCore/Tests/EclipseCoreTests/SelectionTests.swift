@@ -42,6 +42,14 @@ struct SelectionTests {
         #expect(narrowed.ids == [2])
     }
 
+    @Test func secondaryClickKeepsTheSelectionOnlyFromInsideIt() {
+        var selection = selection([1, 3])
+        selection.secondaryClick(3)
+        #expect(selection.ids == [1, 3])
+        selection.secondaryClick(2)
+        #expect(selection.ids == [2])
+    }
+
     /// 0...6 每行三个，`offset` 是方向键移动的格数。
     @Test(
         arguments: [

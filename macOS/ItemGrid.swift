@@ -47,6 +47,8 @@ struct ItemGrid: View {
                         library.selection.click(item.id, isAdding: isAdding)
                     } doubleClick: {
                         library.selection.doubleClick(item.id)
+                    } secondaryClick: {
+                        library.selection.secondaryClick(item.id)
                     } open: {
                         Task { await library.open(targets(of: item)) }
                     } remove: {
