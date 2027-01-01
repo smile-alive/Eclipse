@@ -158,14 +158,7 @@ private struct StubbornApp {
     func stop() {
         if process.isRunning { kill(process.processIdentifier, SIGKILL) }
         process.waitUntilExit()
-        let unregister = Process()
-        unregister.executableURL = URL(
-            filePath: "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework"
-                + "/Support/lsregister")
-        unregister.arguments = ["-u", original.fileSystemPath, item.url.fileSystemPath]
-        unregister.standardOutput = FileHandle.nullDevice
-        unregister.standardError = FileHandle.nullDevice
-        if (try? unregister.run()) != nil { unregister.waitUntilExit() }
+        try? Desktop.live.unregister([original, item.url])
         try? FileManager.default.removeItem(at: folder)
     }
 }

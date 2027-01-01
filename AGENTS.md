@@ -206,7 +206,7 @@ swift test --package-path Packages/EclipseCore --filter VaultTests   # 只跑一
 
 测试用 Swift Testing 写，名字是一句结论，例如 `restoreNeverOverwritesAnAppAtTheOriginalPath`。
 
-单元测试只用临时目录和 `FakeDesktop`，不碰真实的 Dock 和登记表，新测试也要这样。仓库测试写在 `VaultTests` 或它的扩展里。这一组必须逐个运行（`.serialized`），因为并行时系统登记假 App 会互相等待，整个测试会卡住。
+单元测试只用临时目录和 `FakeDesktop`，不碰真实的 Dock，新测试也要这样。系统读取图标时会自动登记假 App，所以测试结束时只在真实的登记表里注销它们。仓库测试写在 `VaultTests` 或它的扩展里。这一组必须逐个运行（`.serialized`），因为并行时系统登记假 App 会互相等待，整个测试会卡住。
 
 ### 测试界面
 

@@ -11,6 +11,7 @@ final class FakeDesktop: @unchecked Sendable {
     private(set) var writes = 0
     /// "+" 表示登记，"-" 表示注销。
     private(set) var registered: [String] = []
+    private(set) var unregistered: [URL] = []
     private(set) var forgotten: [String] = []
     var sidebar: [String] = []
 
@@ -28,7 +29,10 @@ final class FakeDesktop: @unchecked Sendable {
                 if self.isRegistrationBroken { throw CocoaError(.executableNotLoadable) }
                 self.registered.append("+" + $0.lastPathComponent)
             },
-            unregister: { self.registered.append("-" + $0.lastPathComponent) },
+            unregister: {
+                self.registered += $0.map { "-" + $0.lastPathComponent }
+                self.unregistered += $0
+            },
             forgetRecents: { self.forgotten += $0.map(\.lastPathComponent) },
             sidebarIndex: { self.sidebar.firstIndex(of: $0.fileSystemPath) },
             removeFromSidebar: { urls in self.sidebar.removeAll { urls.map(\.fileSystemPath).contains($0) } },

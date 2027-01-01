@@ -33,7 +33,13 @@ final class VaultTests {
             launchdDirectories: [launchd], desktop: desktop.desktop)
     }
 
-    deinit { try? files.removeItem(at: root) }
+    /// 读取图标时系统会自动登记假 App，要在真的登记表里注销。
+    deinit {
+        let remaining = (files.enumerator(atPath: root.fileSystemPath)?.allObjects as? [String] ?? [])
+            .filter { $0.hasSuffix(".app") }.map { root.appending(path: $0) }
+        try? Desktop.live.unregister(desktop.unregistered + remaining)
+        try? files.removeItem(at: root)
+    }
 
     @Test func hideThenRestoreKeepsTheSameBundleAndDockPosition() throws {
         let app = try makeApp("Diary")
@@ -159,6 +165,29 @@ final class VaultTests {
         #expect(desktop.registered == ["-Diary.app", "-Diary.app"])
         #expect(desktop.forgotten == ["Diary.app", "Diary.app"])
         #expect(!files.fileExists(atPath: opened.fileSystemPath))
+    }
+
+    /// 登记里的路径是移走之前的，所以三次都要按当时的位置注销。
+    @Test func helperAppsInsideAreUnregisteredToo() throws {
+        let app = try makeApp("Diary")
+        let paths = ["Contents/Library/LoginItems/Login.app", "Contents/Frameworks/K.framework/Versions/B/Updater.app"]
+        for path in paths {
+            try files.createDirectory(at: app.url.appending(path: path), withIntermediateDirectories: true)
+        }
+        // 框架里的 Current 链接指向同一份，不重复注销。
+        try files.createSymbolicLink(
+            atPath: app.url.appending(path: "Contents/Frameworks/K.framework/Versions/Current").fileSystemPath,
+            withDestinationPath: "B")
+
+        try vault.hide(app.url)
+        let opened = try vault.unseal(#require(try vault.hidden().first))
+        try vault.seal(#require(try vault.hidden().first))
+        _ = try vault.unseal(#require(try vault.hidden().first))
+        try vault.restore(#require(try vault.hidden().first))
+
+        let expected = [app.url, opened, opened].flatMap { app in [app] + paths.map { app.appending(path: $0) } }
+        #expect(desktop.unregistered.map(\.fileSystemPath).sorted() == expected.map(\.fileSystemPath).sorted())
+        #expect(desktop.registered.last == "+Diary.app")
     }
 
     @Test func openedAppCanBeRestoredWithoutDuplicatingItsDockTile() throws {

@@ -117,7 +117,7 @@ public struct Vault: Sendable {
             item.url, toPath: item.hasOriginalName ? item.record.originalPath : destination.fileSystemPath,
             permission: category.permission)
         try updateDesktop(
-            { if item.form == .openedApp { try desktop.unregister(item.url) } },
+            { if item.form == .openedApp { try unregister(item.url, movedTo: destination) } },
             {
                 // 打开期间用户可能把它固定到了 Dock，那个图标指向隐藏位置。
                 guard item.form != .sealedApp else { return }
@@ -217,8 +217,14 @@ public struct Vault: Sendable {
         desktop.removeFromSidebar([url, hidden])
         if category == .app { try OuterFolder.renew(in: folder) }
         try updateDesktop(
-            { if category == .app { try desktop.unregister(url) } },
+            { if category == .app { try unregister(url, movedTo: hidden) } },
             { try desktop.unpin(url, bundleIdentifier: bundleIdentifier, in: category.dockSection) })
+    }
+
+    /// App 里面的小程序有自己的登记，路径里带着 App 的名字，要一起注销。
+    private func unregister(_ app: URL, movedTo bundle: URL) throws {
+        let contents = FileManager.default.enumerator(atPath: bundle.fileSystemPath)?.compactMap { $0 as? String } ?? []
+        try desktop.unregister([app] + contents.filter { $0.hasSuffix(".app") }.map { app.appending(path: $0) })
     }
 
     /// 只删 Eclipse 自己写的文件，以及用访达看过后留下的 .DS_Store。

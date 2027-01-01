@@ -11,7 +11,7 @@ public struct Desktop: Sendable {
     var dockTiles: @Sendable (DockSection) -> [[String: Any]]?
     var setDockTiles: @Sendable ([[String: Any]], DockSection) throws -> Void
     var register: @Sendable (URL) throws -> Void
-    var unregister: @Sendable (URL) throws -> Void
+    var unregister: @Sendable ([URL]) throws -> Void
     var forgetRecents: @Sendable ([URL]) -> Void
     /// 在访达侧边栏「个人收藏」里的位置，没有收藏时为 nil。
     var sidebarIndex: @Sendable (URL) -> Int?
@@ -28,13 +28,13 @@ public struct Desktop: Sendable {
             guard CFPreferencesAppSynchronize(dockDomain) else { throw CocoaError(.fileWriteUnknown) }
             // Dock 只在启动时读取固定图标。正常退出时它可能把手上的旧列表写回来，所以强制结束，系统会立刻重启它。
             // 不看退出码，Dock 可能正好没在运行。
-            try run("/usr/bin/killall", "-KILL", "Dock")
+            try run("/usr/bin/killall", ["-KILL", "Dock"])
         },
         register: {
-            guard try run(lsregister, "-f", $0.fileSystemPath) == 0 else { throw CocoaError(.executableLoad) }
+            guard try run(lsregister, ["-f", $0.fileSystemPath]) == 0 else { throw CocoaError(.executableLoad) }
         },
-        // 不看退出码，对已经移走的路径它也返回 1。
-        unregister: { try run(lsregister, "-u", $0.fileSystemPath) },
+        // 不看退出码，路径已经移走或没有登记过时它也会报错。
+        unregister: { try run(lsregister, ["-u"] + $0.map(\.fileSystemPath)) },
         forgetRecents: { sharedFileLists.removeFromRecents($0) },
         sidebarIndex: { sharedFileLists.sidebarIndex(of: $0) },
         removeFromSidebar: { sharedFileLists.removeFromSidebar($0) },
@@ -48,7 +48,7 @@ public struct Desktop: Sendable {
         "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
 
     @discardableResult
-    private static func run(_ tool: String, _ arguments: String...) throws -> Int32 {
+    private static func run(_ tool: String, _ arguments: [String]) throws -> Int32 {
         let process = Process()
         process.executableURL = URL(filePath: tool)
         process.arguments = arguments
