@@ -23,21 +23,62 @@ struct SelectionTests {
         #expect(selection.ids == [2])
     }
 
+    @Test func pressingInsideTheSelectionKeepsItUntilRelease() {
+        var selection = selection([1, 2, 3])
+        selection.press(2, isAdding: false)
+        #expect(selection.ids == [1, 2, 3])
+        selection.release(2)
+        #expect(selection.ids == [2])
+    }
+
+    @Test func pressingOutsideTheSelectionTakesEffectAtOnce() {
+        var selection = selection([1, 2, 3])
+        selection.press(4, isAdding: false)
+        #expect(selection.ids == [4])
+        selection.release(4)
+        #expect(selection.ids == [4])
+    }
+
+    @Test func commandPressTogglesOnceAndReleaseChangesNothing() {
+        var selection = selection([1, 2])
+        selection.press(2, isAdding: true)
+        #expect(selection.ids == [1])
+        selection.release(2)
+        #expect(selection.ids == [1])
+        selection.press(3, isAdding: true)
+        selection.release(3)
+        #expect(selection.ids == [1, 3])
+    }
+
+    /// 按住后移出图标再松手，不会收到 `release`。
+    @Test func abandonedPressDoesNotAffectTheNextOne() {
+        var selection = selection([1, 2, 3])
+        selection.press(2, isAdding: false)
+        selection.press(2, isAdding: true)
+        selection.release(2)
+        #expect(selection.ids == [1, 3])
+    }
+
     /// 双击的第一下是一次普通单击，第二下是 `doubleClick`。
     @Test func doubleClickKeepsTheSelectionItStartedIn() {
+        func click(_ id: Int, in selection: inout Selection<Int>) {
+            selection.press(id, isAdding: false)
+            selection.release(id)
+        }
+
         var inside = selection([1, 2, 3])
-        inside.click(2, isAdding: false)
+        click(2, in: &inside)
         inside.doubleClick(2)
         #expect(inside.ids == [1, 2, 3])
 
         var outside = selection([1, 2, 3])
-        outside.click(4, isAdding: false)
+        click(4, in: &outside)
         outside.doubleClick(4)
         #expect(outside.ids == [4])
 
         var narrowed = selection([1, 2, 3])
-        narrowed.click(2, isAdding: false)
-        narrowed.click(2, isAdding: false)
+        click(2, in: &narrowed)
+        click(2, in: &narrowed)
         narrowed.doubleClick(2)
         #expect(narrowed.ids == [2])
     }

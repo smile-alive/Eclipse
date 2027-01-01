@@ -3,11 +3,24 @@ public struct Selection<ID: Hashable & Sendable>: Equatable, Sendable {
     public var ids: Set<ID> = []
     /// 最近一次单击之前的选中项。
     private var idsBeforeClick: Set<ID> = []
+    /// 按住的选中项，松手时才只留它一个。
+    private var pressed: ID?
 
     public init() {}
 
     public var isEmpty: Bool { ids.isEmpty }
     public func contains(_ id: ID) -> Bool { ids.contains(id) }
+
+    /// 按下时就生效。只有按在选中项上例外，多选要保留到松手。
+    public mutating func press(_ id: ID, isAdding: Bool) {
+        pressed = !isAdding && contains(id) ? id : nil
+        if pressed == nil { click(id, isAdding: isAdding) }
+    }
+
+    public mutating func release(_ id: ID) {
+        if pressed == id { click(id, isAdding: false) }
+        pressed = nil
+    }
 
     public mutating func click(_ id: ID, isAdding: Bool) {
         idsBeforeClick = ids

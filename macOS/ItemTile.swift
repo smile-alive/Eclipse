@@ -11,6 +11,7 @@ struct ItemTile: View {
     let removalQuitsApp: Bool
     /// 参数表示按住了 Cmd：加选或取消这一个，不影响其他选中项。
     let select: (Bool) -> Void
+    let release: () -> Void
     /// 双击打开之前调用，找回被第一下单击清掉的多选。
     let doubleClick: () -> Void
     let secondaryClick: () -> Void
@@ -91,7 +92,8 @@ struct ItemTile: View {
         guard let event = NSApp.currentEvent, event.type == .leftMouseUp else { return open() }
         // 点得极快时收不到按下的通知，松手时补上。
         if event.eventNumber != handledPress { select(for: event) }
-        guard event.clickCount >= 2, !event.modifierFlags.contains(.command) else { return }
+        guard event.clickCount >= 2 else { return release() }
+        guard !event.modifierFlags.contains(.command) else { return }
         doubleClick()
         open()
     }

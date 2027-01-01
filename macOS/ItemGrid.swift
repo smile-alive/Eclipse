@@ -44,7 +44,9 @@ struct ItemGrid: View {
                         isPending: library.pending.contains(item.id), isSelected: library.selection.contains(item.id),
                         removalQuitsApp: library.isAnyRunning(targets(of: item))
                     ) { isAdding in
-                        library.selection.click(item.id, isAdding: isAdding)
+                        library.selection.press(item.id, isAdding: isAdding)
+                    } release: {
+                        library.selection.release(item.id)
                     } doubleClick: {
                         library.selection.doubleClick(item.id)
                     } secondaryClick: {
