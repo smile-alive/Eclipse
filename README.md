@@ -95,6 +95,7 @@ Selecting works as it does in Finder. Cmd-click items or drag a box around them 
 | Esc | Clear the selection |
 | Cmd+Plus and Cmd+Minus | Make icons larger or smaller |
 | Cmd+L | Lock the window |
+| Cmd+Q | Close the window and keep Eclipse in the menu bar |
 
 ### Good to know
 

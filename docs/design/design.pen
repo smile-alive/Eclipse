@@ -3165,7 +3165,7 @@
                         },
                         "TCiVY": {
                           "content": "⌘Q",
-                          "enabled": true
+                          "enabled": false
                         }
                       }
                     }

@@ -52,9 +52,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             openWindow?(id: Self.windowID)
             NSApp.activate()
             // 系统可能不批准激活请求，那样窗口只会排在本 App 的窗口里，仍被别的 App 盖住。
-            NSApp.windows.first { $0.isMain(id: Self.windowID) }?.orderFrontRegardless()
+            mainWindow?.orderFrontRegardless()
         }
     }
+
+    func closeWindow() { mainWindow?.performClose(nil) }
+
+    private var mainWindow: NSWindow? { NSApp.windows.first { $0.isMain(id: Self.windowID) } }
 
     private func windowWillClose() {
         library.lock()
