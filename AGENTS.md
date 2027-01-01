@@ -86,7 +86,9 @@ Debug 版和 Release 版的标识符相同，用的是同一个仓库，同时�
 | 图标网格、单个图标、框选 | `macOS/ItemGrid.swift`、`ItemTile.swift`、`MarqueeSelection.swift` |
 | 拖进窗口 | `macOS/DropTarget.swift`、`DropHighlight.swift` |
 | 菜单和快捷键 | `macOS/ItemCommands.swift` |
-| Dock 图标、焦点、关窗和退出 | `macOS/AppDelegate.swift` |
+| 自动锁定 | 计时在 `AutoLock.swift`，时限的选项在 `macOS/AutoLockDelay.swift` |
+| 设置窗口、登录时打开 | `macOS/SettingsView.swift`、`LoginItem.swift` |
+| 启动、Dock 图标、焦点、关窗、睡眠和退出 | `macOS/AppDelegate.swift` |
 
 App、文件和文件夹走同一套流程，差异都收在 `Category` 里，不要为某一种另写一份。
 
@@ -105,6 +107,8 @@ App、文件和文件夹走同一套流程，差异都收在 `Category` 里，�
 **运行中的 App 不能只看 `NSWorkspace`。** 主程序是脚本的 App 不在它的列表里，刚下载的 App 会从随机位置运行。判断都走 `RunningProcesses`。
 
 **窗口焦点的切换顺序不要随意调整。** 窗口打开期间 Eclipse 是普通 App（`.regular`），关窗后变回菜单栏 App（`.accessory`）。现在的先后顺序是试出来的。改动之后，要确认解锁时窗口不会被别的 App 盖住。
+
+**主窗口由 `AppDelegate` 打开。** 登录时启动不能出现窗口，而 SwiftUI 在启动事件到达之前就决定了要不要显示。不要加 `.restorationBehavior(.disabled)`，那样窗口的大小和位置不再保存。
 
 **窗口高度要先减掉标题栏。** SwiftUI 会在内容高度上再加标题栏，而解锁前后的标题栏高度不同，所以 `RootView` 先减掉它。
 

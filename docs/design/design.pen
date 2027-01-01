@@ -3048,6 +3048,239 @@
     },
     {
       "type": "page",
+      "id": "dAjSf",
+      "name": "设置",
+      "children": [
+        {
+          "type": "frame",
+          "id": "t8Mfj",
+          "x": 0,
+          "y": 0,
+          "name": "默认",
+          "context": "macOS/EclipseApp.swift 的 Settings 场景，第一次打开时的样子",
+          "theme": {
+            "mode": "light"
+          },
+          "width": 460,
+          "fill": "$window-background",
+          "cornerRadius": 16,
+          "reusable": true,
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "SRsGf",
+              "name": "标题栏",
+              "width": "fill_container",
+              "height": 32,
+              "stroke": "$separator",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "strokeAlignment": "inner",
+              "gap": 15,
+              "padding": [
+                0,
+                9
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "SaBMp",
+                  "type": "ref",
+                  "ref": "U81ofA",
+                  "name": "窗口按钮",
+                  "descendants": {
+                    "fCxSD": {
+                      "fill": "$window-button-inactive"
+                    },
+                    "DHXor": {
+                      "fill": "$window-button-inactive"
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "s3RFJ8",
+                  "name": "标题",
+                  "fill": "$label",
+                  "fontFamily": "$font-cjk",
+                  "fontSize": "$text-body",
+                  "fontWeight": "700",
+                  "lineHeight": 1.25,
+                  "content": "Eclipse设置"
+                }
+              ]
+            },
+            {
+              "id": "x3WKhG",
+              "type": "ref",
+              "ref": "haTJG",
+              "name": "SettingsView"
+            }
+          ]
+        },
+        {
+          "id": "m0zOds",
+          "type": "ref",
+          "ref": "t8Mfj",
+          "name": "无法打开登录项",
+          "context": "macOS/LoginItem.swift，系统拒绝登记登录项。原因是系统给的文字",
+          "x": 540,
+          "y": 0,
+          "descendants": {
+            "x3WKhG/xdTQe": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "oAHDX",
+          "x": 1080,
+          "y": 0,
+          "name": "选自动锁定的时间",
+          "context": "macOS/AutoLockDelay.swift，点开 Picker",
+          "theme": {
+            "mode": "light"
+          },
+          "width": 540,
+          "height": 320,
+          "fill": "$doc-desktop",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "id": "xY3vI",
+              "type": "ref",
+              "ref": "t8Mfj",
+              "name": "设置窗口",
+              "x": 40,
+              "y": 32
+            },
+            {
+              "id": "RXMlk",
+              "type": "ref",
+              "ref": "t6iWoS",
+              "name": "Menu",
+              "x": 284,
+              "y": 104,
+              "descendants": {
+                "ZLluT": {
+                  "height": "fit_content",
+                  "children": [
+                    {
+                      "id": "WxbfN",
+                      "type": "ref",
+                      "ref": "Bwu0h",
+                      "name": "1 分钟",
+                      "variant": {
+                        "state": "enabled"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "N8yMpV": {
+                          "content": "    1 分钟"
+                        }
+                      }
+                    },
+                    {
+                      "id": "aqhl8",
+                      "type": "ref",
+                      "ref": "Bwu0h",
+                      "name": "5 分钟",
+                      "variant": {
+                        "state": "highlighted"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "YHAQL": {
+                          "content": "✓ 5 分钟"
+                        }
+                      }
+                    },
+                    {
+                      "id": "W3Zyx8",
+                      "type": "ref",
+                      "ref": "Bwu0h",
+                      "name": "15 分钟",
+                      "variant": {
+                        "state": "enabled"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "N8yMpV": {
+                          "content": "    15 分钟"
+                        }
+                      }
+                    },
+                    {
+                      "id": "JrsYT",
+                      "type": "ref",
+                      "ref": "Bwu0h",
+                      "name": "30 分钟",
+                      "variant": {
+                        "state": "enabled"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "N8yMpV": {
+                          "content": "    30 分钟"
+                        }
+                      }
+                    },
+                    {
+                      "id": "xNkkM",
+                      "type": "ref",
+                      "ref": "Bwu0h",
+                      "name": "1 小时",
+                      "variant": {
+                        "state": "enabled"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "N8yMpV": {
+                          "content": "    1 小时"
+                        }
+                      }
+                    },
+                    {
+                      "id": "r0wVR",
+                      "type": "ref",
+                      "ref": "Bwu0h",
+                      "name": "从不",
+                      "variant": {
+                        "state": "enabled"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "N8yMpV": {
+                          "content": "    从不"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "p9kPT",
+          "type": "ref",
+          "ref": "t8Mfj",
+          "name": "默认 深色",
+          "x": 0,
+          "y": 276,
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    {
+      "type": "page",
       "id": "pLp2G",
       "name": "菜单栏",
       "children": [
@@ -3129,7 +3362,7 @@
                   "height": "fit_content",
                   "children": [
                     {
-                      "id": "FiY5W",
+                      "id": "x4UInx",
                       "type": "ref",
                       "ref": "Bwu0h",
                       "name": "打开 Eclipse",
@@ -3144,14 +3377,29 @@
                       }
                     },
                     {
-                      "id": "BKr1k",
+                      "id": "GWcGx",
+                      "type": "ref",
+                      "ref": "Bwu0h",
+                      "name": "设置…",
+                      "variant": {
+                        "state": "enabled"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "N8yMpV": {
+                          "content": "设置…"
+                        }
+                      }
+                    },
+                    {
+                      "id": "jPbHG",
                       "type": "ref",
                       "ref": "xcnBU",
                       "name": "Divider",
                       "width": "fill_container"
                     },
                     {
-                      "id": "VQZAu",
+                      "id": "xkalm",
                       "type": "ref",
                       "ref": "Bwu0h",
                       "name": "退出 Eclipse",
@@ -4018,6 +4266,260 @@
           "theme": {
             "mode": "dark"
           }
+        },
+        {
+          "type": "frame",
+          "id": "b5asxb",
+          "x": 2000,
+          "y": 0,
+          "name": "Eclipse 菜单",
+          "context": "macOS/EclipseApp.swift，打开「Eclipse」菜单。系统自己加的「关于」「服务」「隐藏」等项没有画",
+          "theme": {
+            "mode": "light"
+          },
+          "width": 420,
+          "height": 260,
+          "fill": "$doc-desktop",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "K9Ubt",
+              "x": 0,
+              "y": 0,
+              "name": "系统菜单栏",
+              "width": 420,
+              "height": 32,
+              "fill": "$doc-menu-bar",
+              "padding": [
+                0,
+                10
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "EYRN3",
+                  "name": "苹果菜单位置",
+                  "width": 34,
+                  "height": 24
+                },
+                {
+                  "type": "frame",
+                  "id": "NqIlY",
+                  "name": "Eclipse",
+                  "height": 24,
+                  "fill": "$doc-menu-bar-selection",
+                  "cornerRadius": 12,
+                  "padding": [
+                    0,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "T4VOE",
+                      "name": "Eclipse",
+                      "fill": "$label",
+                      "fontFamily": "$font-ui",
+                      "fontSize": "$text-body",
+                      "fontWeight": "600",
+                      "lineHeight": 1.25,
+                      "content": "Eclipse"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ICBpY",
+                  "name": "文件",
+                  "height": 24,
+                  "fill": "#00000000",
+                  "cornerRadius": 12,
+                  "padding": [
+                    0,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "xFFhN",
+                      "name": "文件",
+                      "fill": "$label",
+                      "fontFamily": "$font-cjk",
+                      "fontSize": "$text-body",
+                      "fontWeight": "normal",
+                      "lineHeight": 1.25,
+                      "content": "文件"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "sIRjj",
+                  "name": "编辑",
+                  "height": 24,
+                  "cornerRadius": 12,
+                  "padding": [
+                    0,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "pF1N3",
+                      "name": "编辑",
+                      "fill": "$label",
+                      "fontFamily": "$font-cjk",
+                      "fontSize": "$text-body",
+                      "fontWeight": "normal",
+                      "lineHeight": 1.25,
+                      "content": "编辑"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "SbuQO",
+                  "name": "显示",
+                  "height": 24,
+                  "cornerRadius": 12,
+                  "padding": [
+                    0,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Ip7Sy",
+                      "name": "显示",
+                      "fill": "$label",
+                      "fontFamily": "$font-cjk",
+                      "fontSize": "$text-body",
+                      "fontWeight": "normal",
+                      "lineHeight": 1.25,
+                      "content": "显示"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "k4IBP",
+                  "name": "窗口",
+                  "height": 24,
+                  "cornerRadius": 12,
+                  "padding": [
+                    0,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "GxtxD",
+                      "name": "窗口",
+                      "fill": "$label",
+                      "fontFamily": "$font-cjk",
+                      "fontSize": "$text-body",
+                      "fontWeight": "normal",
+                      "lineHeight": 1.25,
+                      "content": "窗口"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "yJr20",
+                  "name": "帮助",
+                  "height": 24,
+                  "cornerRadius": 12,
+                  "padding": [
+                    0,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tCi9x",
+                      "name": "帮助",
+                      "fill": "$label",
+                      "fontFamily": "$font-cjk",
+                      "fontSize": "$text-body",
+                      "fontWeight": "normal",
+                      "lineHeight": 1.25,
+                      "content": "帮助"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ONGYp",
+              "type": "ref",
+              "ref": "t6iWoS",
+              "name": "Menu",
+              "x": 44,
+              "y": 38,
+              "descendants": {
+                "ZLluT": {
+                  "height": "fit_content",
+                  "children": [
+                    {
+                      "id": "zM7wD",
+                      "type": "ref",
+                      "ref": "Bwu0h",
+                      "name": "设置…",
+                      "variant": {
+                        "state": "enabled"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "N8yMpV": {
+                          "content": "设置…"
+                        },
+                        "TCiVY": {
+                          "content": "⌘,",
+                          "enabled": true
+                        }
+                      }
+                    },
+                    {
+                      "id": "f6PZ7N",
+                      "type": "ref",
+                      "ref": "xcnBU",
+                      "name": "Divider",
+                      "width": "fill_container"
+                    },
+                    {
+                      "id": "Ecalb",
+                      "type": "ref",
+                      "ref": "Bwu0h",
+                      "name": "关闭窗口",
+                      "variant": {
+                        "state": "enabled"
+                      },
+                      "width": "fill_container",
+                      "descendants": {
+                        "N8yMpV": {
+                          "content": "关闭窗口"
+                        },
+                        "TCiVY": {
+                          "content": "⌘Q",
+                          "enabled": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -8296,6 +8798,207 @@
                           "content": "LockedView"
                         }
                       ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "xdPBH",
+                      "name": "SettingsView 格",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "haTJG",
+                          "name": "SettingsView",
+                          "context": "macOS/SettingsView.swift，分组样式的 Form",
+                          "width": 460,
+                          "reusable": true,
+                          "layout": "vertical",
+                          "gap": 10,
+                          "padding": 20,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "eNy2W",
+                              "name": "Section 登录",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "GmNTZ",
+                                  "name": "Toggle",
+                                  "width": "fill_container",
+                                  "height": 37,
+                                  "fill": "$section-fill",
+                                  "cornerRadius": 12,
+                                  "padding": [
+                                    0,
+                                    10
+                                  ],
+                                  "justifyContent": "space_between",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "OCpRJ",
+                                      "name": "标签",
+                                      "fill": "$label",
+                                      "fontFamily": "$font-cjk",
+                                      "fontSize": "$text-body",
+                                      "fontWeight": "normal",
+                                      "lineHeight": 1.25,
+                                      "content": "登录时打开"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "YAYio",
+                                      "name": "开关",
+                                      "width": 36,
+                                      "height": 16,
+                                      "fill": "$control-fill",
+                                      "cornerRadius": 8,
+                                      "layout": "none",
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "OvjdN",
+                                          "x": 1.5,
+                                          "y": 1.5,
+                                          "name": "滑块",
+                                          "width": 22,
+                                          "height": 13,
+                                          "fill": "#FFFFFF",
+                                          "cornerRadius": 6.5
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "xdTQe",
+                                  "x": 0,
+                                  "y": 0,
+                                  "name": "footer",
+                                  "enabled": false,
+                                  "width": "fill_container(0)",
+                                  "padding": [
+                                    0,
+                                    10
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "d01Mf",
+                                      "name": "原因",
+                                      "fill": "$secondary-label",
+                                      "fontFamily": "$font-cjk",
+                                      "fontSize": "$text-callout",
+                                      "fontWeight": "normal",
+                                      "lineHeight": 1.25,
+                                      "content": "不允许的操作"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "nmfnL",
+                              "name": "Section 锁定",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "sqwDY",
+                                  "name": "Picker",
+                                  "width": "fill_container",
+                                  "height": 37,
+                                  "fill": "$section-fill",
+                                  "cornerRadius": 12,
+                                  "padding": [
+                                    0,
+                                    10
+                                  ],
+                                  "justifyContent": "space_between",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "GLZ3H",
+                                      "name": "标签",
+                                      "fill": "$label",
+                                      "fontFamily": "$font-cjk",
+                                      "fontSize": "$text-body",
+                                      "fontWeight": "normal",
+                                      "lineHeight": 1.25,
+                                      "content": "自动锁定"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "ofl4t",
+                                      "name": "当前选项",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "OIdej",
+                                          "name": "取值",
+                                          "fill": "$label",
+                                          "fontFamily": "$font-cjk",
+                                          "fontSize": "$text-body",
+                                          "fontWeight": "normal",
+                                          "lineHeight": 1.25,
+                                          "content": "5 分钟"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "rsaB0",
+                                          "name": "弹出按钮",
+                                          "width": 20,
+                                          "height": 20,
+                                          "fill": "$control-fill",
+                                          "cornerRadius": 10,
+                                          "justifyContent": "center",
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "path",
+                                              "id": "QsOsA",
+                                              "name": "chevron.up.chevron.down",
+                                              "width": 7,
+                                              "height": 10,
+                                              "stroke": "$label",
+                                              "strokeWidth": 1.5,
+                                              "geometry": "M0 3l3.5-3 3.5 3m-7 4l3.5 3 3.5-3"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "RPp32",
+                          "name": "组件名",
+                          "fill": "$secondary-label",
+                          "fontFamily": "$font-ui",
+                          "fontSize": "$text-body",
+                          "fontWeight": "normal",
+                          "lineHeight": 1.25,
+                          "content": "SettingsView"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -9951,6 +10654,23 @@
         },
         {
           "value": "#3B2B36",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "section-fill": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#00000009",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#FFFFFF0A",
           "theme": {
             "mode": "dark"
           }

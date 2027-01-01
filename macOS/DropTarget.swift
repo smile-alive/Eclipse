@@ -19,6 +19,7 @@ final class DropTarget {
 
     func update(_ session: DropSession) {
         location = session.location
+        library.noteUse()
         switch session.phase {
         case .entering:
             let urls = draggedURLs

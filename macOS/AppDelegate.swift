@@ -5,10 +5,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     static let windowID = "main"
 
     let library = Library()
-    /// 由窗口里的视图交过来，窗口关闭后仍然有效。
-    var openWindow: OpenWindowAction?
+    private var openWindow: OpenWindowAction?
+    private var openSettings: OpenSettingsAction?
+    /// 启动时可能比上面两个方法先要打开窗口，等它们交过来再补开。
+    private var pendingShow: (() -> Void)?
     /// 释放后就收不到通知了，所以一直留着。
     private var observers: [NotificationCenter.ObservationToken] = []
+    private var eventMonitor: Any?
+    private var coveredWindows: [NSWindow] = []
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         // 只有一个窗口，用不上标签页。
@@ -24,17 +28,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             workspace.notificationCenter.addObserver(of: workspace, for: .didTerminateApplication) { [weak self] _ in
                 self?.refresh()
             },
+            workspace.notificationCenter.addObserver(of: workspace, for: .willSleep) { [weak self] _ in
+                self?.willSleep()
+            },
+            workspace.notificationCenter.addObserver(of: workspace, for: .didWake) { [weak self] _ in
+                self?.didWake()
+            },
             NotificationCenter.default.addObserver(of: NSWindow.self, for: .willClose) { [weak self] message in
-                if message.window.isMain(id: Self.windowID) { self?.windowWillClose() }
+                self?.windowWillClose(message.window)
+            },
+            NotificationCenter.default.addObserver(of: NSWindow.self, for: .didBecomeMain) { [library] message in
+                library.isInSettings = !message.window.isMain
             },
         ]
+        let uses: NSEvent.EventTypeMask = [
+            .leftMouseDown, .rightMouseDown, .otherMouseDown, .leftMouseDragged, .scrollWheel, .magnify, .keyDown,
+        ]
+        eventMonitor = NSEvent.addLocalMonitorForEvents(matching: uses) { [library] event in
+            library.noteUse()
+            return event
+        }
         library.sealWhenQuit()
+        if isOpenedAtLogin {
+            NSApp.setActivationPolicy(.accessory)
+        } else {
+            showWindow()
+        }
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
-        showWindow()
+        // `becomeRegularApp` 也会发来这个事件，那时要打开的可能是设置窗口。
+        let sender = NSAppleEventManager.shared().currentAppleEvent?.attributeDescriptor(forKeyword: keySenderPIDAttr)
+        if sender?.int32Value != ProcessInfo.processInfo.processIdentifier { showWindow() }
         return false
     }
 
@@ -46,25 +73,71 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return .terminateLater
     }
 
+    func receive(_ openWindow: OpenWindowAction, _ openSettings: OpenSettingsAction) {
+        self.openWindow = openWindow
+        self.openSettings = openSettings
+        pendingShow?()
+        pendingShow = nil
+    }
+
     func showWindow() {
+        show(where: { $0.isMain }, opening: { $0.openWindow?(id: Self.windowID) })
+    }
+
+    func showSettings() {
+        show(where: { $0.canBecomeMain && !$0.isMain }, opening: { $0.openSettings?() })
+    }
+
+    func closeWindow() { NSApp.mainWindow?.performClose(nil) }
+
+    private func show(where isTarget: @escaping (NSWindow) -> Bool, opening open: @escaping (AppDelegate) -> Void) {
+        guard openWindow != nil else {
+            pendingShow = { [weak self] in self?.show(where: isTarget, opening: open) }
+            return
+        }
         Task {
             if NSApp.activationPolicy() == .accessory { await becomeRegularApp() }
-            openWindow?(id: Self.windowID)
+            open(self)
             NSApp.activate()
             // 系统可能不批准激活请求，那样窗口只会排在本 App 的窗口里，仍被别的 App 盖住。
-            mainWindow?.orderFrontRegardless()
+            NSApp.windows.first(where: isTarget)?.orderFrontRegardless()
         }
     }
 
-    func closeWindow() { mainWindow?.performClose(nil) }
-
-    private var mainWindow: NSWindow? { NSApp.windows.first { $0.isMain(id: Self.windowID) } }
-
-    private func windowWillClose() {
-        library.lock()
+    private func windowWillClose(_ window: NSWindow) {
+        if window.isMain { library.lock() }
+        guard window.canBecomeMain else { return }
+        let isLast = !NSApp.windows.contains {
+            $0 !== window && $0.canBecomeMain && ($0.isVisible || $0.isMiniaturized)
+        }
+        guard isLast else { return }
         // 没有窗口后系统不会自动换 App，主动把焦点还给前一个。
         NSApp.hide(nil)
         NSApp.setActivationPolicy(.accessory)
+    }
+
+    /// 唤醒时屏幕会先显示睡前的画面，来不及判断有没有超时，所以睡前就把窗口藏起来。
+    private func willSleep() {
+        guard library.isUnlocked else { return }
+        coveredWindows += NSApp.windows.filter { $0.isVisible && $0.alphaValue == 1 }
+        for window in coveredWindows { window.alphaValue = 0 }
+    }
+
+    private func didWake() {
+        library.scheduleAutoLock()
+        Task {
+            // 切换到锁定页的动画有 0.25 秒，那期间还看得见列表。
+            if !library.isUnlocked { try? await Task.sleep(for: .milliseconds(300)) }
+            for window in coveredWindows { window.alphaValue = 1 }
+            coveredWindows = []
+        }
+    }
+
+    private var isOpenedAtLogin: Bool {
+        guard let event = NSAppleEventManager.shared().currentAppleEvent, event.eventID == kAEOpenApplication else {
+            return false
+        }
+        return event.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem
     }
 
     private func refresh() {
@@ -90,5 +163,5 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 extension NSWindow {
     /// SwiftUI 用场景的 id 作为窗口标识的开头。
-    fileprivate func isMain(id: String) -> Bool { identifier?.rawValue.hasPrefix(id) == true }
+    fileprivate var isMain: Bool { identifier?.rawValue.hasPrefix(AppDelegate.windowID) == true }
 }

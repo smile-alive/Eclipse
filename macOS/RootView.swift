@@ -2,20 +2,13 @@ import EclipseCore
 import SwiftUI
 
 struct RootView: View {
-    let delegate: AppDelegate
-    @Bindable private var library: Library
+    @Bindable var library: Library
 
     /// 第一次排版时还量不到，先用没有工具栏时的高度。
     @State private var titleBarHeight: CGFloat = 32
     @Environment(\.appearsActive) private var isWindowActive
-    @Environment(\.openWindow) private var openWindow
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.openURL) private var openURL
-
-    init(delegate: AppDelegate) {
-        self.delegate = delegate
-        library = delegate.library
-    }
 
     var body: some View {
         ZStack {
@@ -33,7 +26,6 @@ struct RootView: View {
         )
         .onGeometryChange(for: CGFloat.self, of: \.safeAreaInsets.top) { titleBarHeight = $0 }
         .windowFullScreenBehavior(.disabled)
-        .onAppear { delegate.openWindow = openWindow }
         .onChange(of: isWindowActive) {
             if isWindowActive { Task { await library.refresh() } }
         }

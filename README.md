@@ -18,7 +18,7 @@ Drag an app, a file or a folder into Eclipse, and it disappears from the rest of
 
 You can still use everything you hide. Double-click an app in Eclipse to run it. A few seconds after you quit the app, Eclipse hides it again. Files open in their usual app, and your edits are saved to the hidden file. To look at a file without opening it, press Space.
 
-The window needs Touch ID or your Mac login password, and it locks again when you close it. When you take something out of Eclipse, it goes back to the folder it came from, and to its old place in the Dock and the Finder sidebar.
+The window needs Touch ID or your Mac login password, and it locks again when you close it. It also locks after 5 minutes without use, and you can change that time in Settings. Settings can also open Eclipse when you log in, in which case only its menu bar icon appears. When you take something out of Eclipse, it goes back to the folder it came from, and to its old place in the Dock and the Finder sidebar.
 
 ### What you can't add
 
@@ -96,6 +96,7 @@ Selecting works as it does in Finder. Cmd-click items or drag a box around them 
 | Cmd+Plus and Cmd+Minus | Make icons larger or smaller |
 | Cmd+L | Lock the window |
 | Cmd+Q | Close the window and keep Eclipse in the menu bar |
+| Cmd+Comma | Open Settings |
 
 ### Good to know
 

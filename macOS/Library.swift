@@ -4,7 +4,9 @@ import EclipseCore
 /// 界面背后的状态。对磁盘的改动逐个执行，避免同一项同时被移动两次。
 @Observable
 final class Library {
-    private(set) var isUnlocked = false
+    private(set) var isUnlocked = false {
+        didSet { restartAutoLock() }
+    }
     private(set) var items: [HiddenItem] = []
     private(set) var icons: [HiddenItem.ID: ItemIcon] = [:]
     private(set) var running: Set<HiddenItem.ID> = []
@@ -12,8 +14,12 @@ final class Library {
     private(set) var pending: Set<HiddenItem.ID> = []
     var selection = Selection<HiddenItem.ID>()
     var previewed: URL?
-    var isPicking = false
+    /// 选取文件的面板在别的进程里，收不到它的操作，所以打开期间停表。
+    var isPicking = false {
+        didSet { restartAutoLock() }
+    }
     var failure: Failure?
+    var isInSettings = false
 
     @ObservationIgnored private let vault = Vault()
     @ObservationIgnored private var isBusy = false
@@ -21,6 +27,8 @@ final class Library {
     @ObservationIgnored private var sealing: Task<Void, Never>?
     @ObservationIgnored private var thumbnails: Task<Void, Never>?
     @ObservationIgnored private var latestLoad = 0
+    @ObservationIgnored private var autoLock = AutoLock(at: .now)
+    @ObservationIgnored private var autoLocking: Task<Void, Never>?
 
     var selectedItems: [HiddenItem] { items.filter { selection.contains($0.id) } }
 
@@ -55,6 +63,25 @@ final class Library {
         selection.ids = []
         previewed = nil
         failure = nil
+    }
+
+    func noteUse() { autoLock.use(at: .now) }
+
+    func scheduleAutoLock() {
+        autoLocking?.cancel()
+        guard isUnlocked, let remaining = autoLock.remaining(at: .now, limit: AutoLockDelay.current.limit) else {
+            return
+        }
+        guard remaining > .zero else { return lock() }
+        autoLocking = Task {
+            try? await Task.sleep(for: remaining)
+            if !Task.isCancelled { scheduleAutoLock() }
+        }
+    }
+
+    private func restartAutoLock() {
+        if isPicking { autoLock.pause() } else { autoLock.resume(at: .now) }
+        scheduleAutoLock()
     }
 
     func refresh() async {
@@ -116,6 +143,8 @@ final class Library {
     private func each(
         _ chosen: [HiddenItem], _ work: (Library, HiddenItem) async -> (any Error)?
     ) async -> [(String, any Error)] {
+        // 旁白等辅助功能触发的操作没有鼠标和键盘事件。
+        noteUse()
         let accepted = chosen.filter { pending.insert($0.id).inserted }
         var failures: [(String, any Error)] = []
         for item in accepted {

@@ -33,8 +33,9 @@ struct ItemCommands: Commands {
         CommandGroup(replacing: .help) {}
     }
 
-    /// 显示提醒或选取文件时，这些命令不该作用到后面的列表上。
-    private var isReady: Bool { library.isUnlocked && library.failure == nil && !library.isPicking }
+    private var isReady: Bool {
+        library.isUnlocked && library.failure == nil && !library.isPicking && !library.isInSettings
+    }
 
     private func open() {
         Task { await library.open(library.selectedItems) }
