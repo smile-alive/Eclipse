@@ -27,7 +27,7 @@ final class DropTarget {
             guard !urls.isEmpty else { return }
             refusal = library.refusal(of: urls)
             phase = refusal == nil ? .accepted : .refused
-        case .exiting: phase = .idle
+        case .exiting, .ended(.cancel): phase = .idle
         // 松手后由 `drop(_:)` 收尾。
         case .active, .ended, .dataTransferCompleted: break
         @unknown default: break

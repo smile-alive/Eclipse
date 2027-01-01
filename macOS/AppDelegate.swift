@@ -108,7 +108,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if window.isMain { library.lock() }
         guard window.canBecomeMain else { return }
         let isLast = !NSApp.windows.contains {
-            $0 !== window && $0.canBecomeMain && ($0.isVisible || $0.isMiniaturized)
+            $0 !== window && ($0.isMiniaturized || $0.canBecomeMain && $0.isVisible)
         }
         guard isLast else { return }
         // 没有窗口后系统不会自动换 App，主动把焦点还给前一个。

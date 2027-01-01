@@ -99,12 +99,12 @@ struct ItemGrid: View {
         .focused($isFocused)
         .onAppear { isFocused = true }
         .onMoveCommand(perform: move)
-        .onKeyPress(.return) {
+        .onKeyPress(.return, phases: .down) { _ in
             guard !library.selection.isEmpty else { return .ignored }
             Task { await library.open(library.selectedItems) }
             return .handled
         }
-        .onKeyPress(.space) {
+        .onKeyPress(.space, phases: .down) { _ in
             guard let file = library.selectedItems.first(where: { !$0.isApp }) else { return .ignored }
             library.previewed = file.url
             return .handled
